@@ -363,12 +363,20 @@ h2{
   });
 
   var bar = document.querySelector('.bar');
-  var lockedRowY = null;
+  var lockY = null;       // scroll position set by a rail tap: keep its number lit until it settles
+  var lockTimer = null;
+  var unlockTimer = null;
 
   function setActive(idx){
     railLinks.forEach(function(a){
       a.classList.toggle('active', a.dataset.jump === String(idx));
     });
+  }
+
+  function releaseLock(){
+    lockY = null;
+    clearTimeout(lockTimer);
+    clearTimeout(unlockTimer);
   }
 
   railLinks.forEach(function(a){
@@ -384,10 +392,16 @@ h2{
       }
       var barH = bar ? bar.getBoundingClientRect().height : 84;
       var y = Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - barH - 10);
-      lockedRowY = y;
+      lockY = y;
       setActive(idx);
       window.scrollTo({top: y, behavior: 'smooth'});
+      clearTimeout(lockTimer);
+      lockTimer = setTimeout(releaseLock, 2500);
     });
+  });
+
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(t){
+    window.addEventListener(t, releaseLock, {passive:true});
   });
 
   var ticking = false;
@@ -395,8 +409,14 @@ h2{
     ticking = false;
     var y = window.pageYOffset || document.documentElement.scrollTop || 0;
     bar.classList.toggle('stuck', y > 40);
-    if(lockedRowY !== null && Math.abs(y - lockedRowY) < 80) return;
-    if(lockedRowY !== null && Math.abs(y - lockedRowY) >= 80) lockedRowY = null;
+    if(lockY !== null){
+      if(Math.abs(y - lockY) <= 4){
+        clearTimeout(lockTimer);
+        clearTimeout(unlockTimer);
+        unlockTimer = setTimeout(releaseLock, 350);
+      }
+      return;
+    }
     var barH = bar ? bar.getBoundingClientRect().height : 84;
     var best = null;
     for(var i = 0; i < cards.length; i++){

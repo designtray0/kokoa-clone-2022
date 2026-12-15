@@ -363,22 +363,57 @@ h2{
   });
 
   var bar = document.querySelector('.bar');
-  window.addEventListener('scroll', function(){
-    bar.classList.toggle('stuck', window.scrollY > 40);
-  }, {passive:true});
+  var lockedRowY = null;
 
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){
-          railLinks.forEach(function(a){ a.classList.remove('active'); });
-          var a = document.querySelector('.rail a[data-jump="' + e.target.dataset.i + '"]');
-          if(a) a.classList.add('active');
-        }
-      });
-    }, {rootMargin:'-96px 0px -60% 0px', threshold:0});
-    cards.forEach(function(c){ io.observe(c); });
+  function setActive(idx){
+    railLinks.forEach(function(a){
+      a.classList.toggle('active', a.dataset.jump === String(idx));
+    });
   }
+
+  railLinks.forEach(function(a){
+    a.addEventListener('click', function(ev){
+      var idx = a.dataset.jump;
+      var target = document.getElementById('w' + idx);
+      if(!target) return;
+      ev.preventDefault();
+      if(target.hidden){
+        current = 'all';
+        chips.forEach(function(c){ c.classList.toggle('on', c.dataset.f === 'all'); });
+        applyFilter();
+      }
+      var barH = bar ? bar.getBoundingClientRect().height : 84;
+      var y = Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - barH - 10);
+      lockedRowY = y;
+      setActive(idx);
+      window.scrollTo({top: y, behavior: 'smooth'});
+    });
+  });
+
+  var ticking = false;
+  function syncActiveOnScroll(){
+    ticking = false;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    bar.classList.toggle('stuck', y > 40);
+    if(lockedRowY !== null && Math.abs(y - lockedRowY) < 80) return;
+    if(lockedRowY !== null && Math.abs(y - lockedRowY) >= 80) lockedRowY = null;
+    var barH = bar ? bar.getBoundingClientRect().height : 84;
+    var best = null;
+    for(var i = 0; i < cards.length; i++){
+      var c = cards[i];
+      if(c.hidden) continue;
+      var r = c.getBoundingClientRect();
+      if(r.bottom > barH + 24){ best = c; break; }
+    }
+    if(best) setActive(best.dataset.i);
+  }
+
+  window.addEventListener('scroll', function(){
+    if(!ticking){
+      ticking = true;
+      requestAnimationFrame(syncActiveOnScroll);
+    }
+  }, {passive:true});
 })();
 </script>
 </body>

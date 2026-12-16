@@ -1,9 +1,0 @@
-<!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>storage reset (temporary test helper)</title></head>
-<body><p id="out">…</p>
-<script>
-try{
-  localStorage.clear(); sessionStorage.clear();
-  document.getElementById('out').textContent = 'cleared keys=' + Object.keys(localStorage).length;
-}catch(e){ document.getElementById('out').textContent = 'err ' + e; }
-</script></body></html>

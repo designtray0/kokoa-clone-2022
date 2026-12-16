@@ -1,0 +1,12 @@
+{
+  "name": "wine-1217-reviews-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "12.17 wine list — tasting reviews sync API backed by a Notion database",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "vercel dev"
+  }
+}

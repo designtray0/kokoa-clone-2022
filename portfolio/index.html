@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>제품 디자인 스튜디오 포트폴리오 레퍼런스 · 요연</title>
+<meta name="description" content="한 장짜리 포트폴리오 페이지의 시각 방향을 고르기 위한 제품·산업·패키지 디자인 스튜디오 사이트 레퍼런스 13곳." />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#14140f;
+    --ink-soft:#4a4a42;
+    --mute:#8a8a80;
+    --line:#ddd8cd;
+    --paper:#f7f5f0;
+    --card:#ffffff;
+    --accent:#b4402a;
+    --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:16px;line-height:1.65;letter-spacing:-0.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(247,245,240,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{display:flex;align-items:center;gap:14px;height:52px;overflow-x:auto;white-space:nowrap}
+  .brand{font-weight:600;letter-spacing:.02em;font-size:14px}
+  .brand span{color:var(--mute);font-weight:400}
+  .jump{display:flex;gap:10px;margin-left:auto;font-size:13px;color:var(--ink-soft)}
+  .jump a{padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:#fff}
+  .jump a b{font-family:"Instrument Serif",serif;font-weight:400;font-size:14px;margin-right:3px}
+
+  /* ---------- decision ---------- */
+  .decision{
+    border-bottom:1px solid var(--line);
+    background:#14140f;color:#f7f5f0;
+  }
+  .decision .wrap{padding:18px 24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 22px}
+  .decision .label{
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#c9c4b6;
+  }
+  .decision .ask{font-size:19px;font-weight:600;letter-spacing:-0.02em}
+  .decision .ask em{font-style:normal;color:#f0b19b}
+
+  /* ---------- hero ---------- */
+  header.hero{padding:64px 0 44px;border-bottom:1px solid var(--line)}
+  .kicker{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:0 0 18px}
+  h1{
+    font-family:"Instrument Serif",serif;font-weight:400;
+    font-size:clamp(38px,6.4vw,74px);line-height:1.02;letter-spacing:-0.02em;margin:0 0 20px;
+  }
+  h1 .thin{font-style:italic;color:var(--ink-soft)}
+  .lede{max-width:62ch;color:var(--ink-soft);font-size:16.5px;margin:0 0 26px}
+  .facts{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;color:var(--ink-soft)}
+  .chip b{color:var(--ink);font-weight:600}
+
+  /* ---------- axes ---------- */
+  .axis{padding:54px 0 10px;border-bottom:1px solid var(--line)}
+  .axis-head{display:grid;grid-template-columns:112px 1fr;gap:18px;align-items:start;margin-bottom:30px}
+  .axis-letter{
+    font-family:"Instrument Serif",serif;line-height:.85;
+    font-size:clamp(56px,9vw,104px);color:var(--ink);
+  }
+  .axis-letter small{display:block;font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:8px}
+  .axis-head h2{margin:2px 0 8px;font-size:clamp(21px,2.6vw,28px);letter-spacing:-0.03em;font-weight:700}
+  .axis-head p{margin:0;color:var(--ink-soft);max-width:66ch;font-size:15px}
+  .axis-head .who{font-size:12.5px;color:var(--mute);margin-top:10px}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px;padding-bottom:44px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .shot{display:block;background:#ececec;border-bottom:1px solid var(--line);line-height:0}
+  .shot img{width:100%;height:auto;display:block}
+  .shot.missing{
+    line-height:1.5;padding:34px 22px;color:var(--mute);font-size:13px;background:repeating-linear-gradient(45deg,#f0eee8,#f0eee8 8px,#f5f3ee 8px,#f5f3ee 16px);
+  }
+  .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .titlerow{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+  .titlerow h3{margin:0;font-size:18.5px;letter-spacing:-0.02em;font-weight:700}
+  .titlerow .tag{
+    font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;padding:2px 6px;
+    background:#eee9df;color:#5c5749;font-weight:600;
+  }
+  .titlerow .tag.kr{background:#e9ded6;color:#8a3d24}
+  .host{font-size:12.5px;color:var(--mute);margin:-4px 0 0;word-break:break-all}
+  .host a{border-bottom:1px solid var(--line)}
+  .host a:hover{border-color:var(--ink)}
+  .oneline{margin:2px 0 0;font-size:15px;font-weight:600;letter-spacing:-0.02em}
+  .why{margin:0;font-size:14px;color:var(--ink-soft)}
+  .why b{color:var(--ink);font-weight:600}
+  .meta{display:grid;grid-template-columns:60px 1fr;gap:4px 12px;font-size:13.5px;border-top:1px dashed var(--line);padding-top:11px;margin-top:auto}
+  .meta dt{color:var(--mute);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
+  .meta dd{margin:0;color:var(--ink-soft)}
+  .credit{font-size:11px;color:var(--mute);line-height:1.5;margin:0}
+  .credit a{border-bottom:1px solid var(--line)}
+
+  /* ---------- shortlist / footer ---------- */
+  .note{padding:46px 0;border-bottom:1px solid var(--line)}
+  .note h2{font-size:20px;letter-spacing:-0.02em;margin:0 0 14px}
+  .note p{color:var(--ink-soft);font-size:14.5px;max-width:74ch;margin:0 0 12px}
+  .failed{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:9px;font-size:13.5px;color:var(--ink-soft)}
+  .failed li{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:12px;border-top:1px solid var(--line);padding-top:9px}
+  .failed a{border-bottom:1px solid var(--line);color:var(--ink)}
+  footer{padding:36px 0 60px;font-size:12.5px;color:var(--mute)}
+  footer p{margin:0 0 8px;max-width:80ch}
+  @media (max-width:760px){
+    .wrap{padding:0 18px}
+    .grid{grid-template-columns:1fr;gap:20px}
+    .axis-head{grid-template-columns:1fr;gap:6px}
+    .axis-letter{font-size:52px}
+    .axis-letter small{display:inline;margin-left:10px}
+    .decision .wrap{padding:16px 18px}
+    .decision .ask{font-size:16.5px}
+    .failed li{grid-template-columns:1fr;gap:2px}
+    header.hero{padding:44px 0 32px}
+    .meta{grid-template-columns:52px 1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">요연 <span>· 포트폴리오 레퍼런스</span></div>
+    <nav class="jump">
+      <a href="#axis-a"><b>A</b>한 컷</a>
+      <a href="#axis-b"><b>B</b>격자</a>
+      <a href="#axis-c"><b>C</b>한 페이지</a>
+      <a href="#axis-d"><b>D</b>활자</a>
+      <a href="#etc">확인 메모</a>
+    </nav>
+  </div>
+</div>
+
+<div class="decision">
+  <div class="wrap">
+    <div class="label">지금 결정할 것</div>
+    <div class="ask">A / B / C / D 중 어느 <em>결</em>로 갈지 — 한 줄로 골라 주세요.</div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Product · Industrial · Packaging Design Studios</p>
+    <h1>한 장짜리 포트폴리오,<br /><span class="thin">무슨 결로 보여 줄까.</span></h1>
+    <p class="lede">
+      제품·산업·패키지 디자인 스튜디오 사이트 13곳을 직접 열어 확인하고 네 가지 결로 묶었습니다.
+      요연닷컴에 올릴 한 장짜리 페이지의 <b>시각 방향</b>을 여기서 하나 고르시면, 그 결로 골격에 옷을 입히겠습니다.
+      국내 스튜디오 6곳, 해외 7곳입니다.
+    </p>
+    <div class="facts">
+      <span class="chip">확인일 <b>2026-12-16</b></span>
+      <span class="chip">후보 <b>13곳</b></span>
+      <span class="chip">모두 <b>실제 열리는 링크</b></span>
+      <span class="chip">스크린샷 <b>13/13</b> 확보</span>
+      <span class="chip">국내 <b>6</b> · 해외 <b>7</b></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ A ============ -->
+<section class="axis" id="axis-a">
+  <div class="wrap">
+    <div class="axis-head">
+      <div class="axis-letter">A<small>Image first</small></div>
+      <div>
+        <h2>한 번에 한 컷 — 대형 이미지 + 최소 텍스트</h2>
+        <p>화면에 제품 하나(또는 한 컷)만 크게 두고, 로고·내비·캡션은 구석으로 밀어 낸 구성.
+           말로 설명하지 않고 사진의 질과 여백으로 실력을 증명하는 방식이라, <b>제품 사진이 좋을 때 가장 세게 먹힙니다</b>.</p>
+        <p class="who">4곳 · 국내 2 · 해외 2</p>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <article class="card">
+        <a class="shot" href="https://branchcreative.com/" target="_blank" rel="noopener">
+          <img src="shots/branch.jpg" alt="Branch Creative 홈페이지 화면" loading="lazy" width="1000" height="492" />
+        </a>
+        <div class="body">
+          <div class="titlerow"><h3>Branch Creative</h3><span class="tag">US · SF</span></div>
+          <p class="host"><a href="https://branchcreative.com/" target="_blank" rel="noopener">branchcreative.com</a></p>
+          <p class="oneline">한 화면에 작품 하나, 나머지는 전부 여백.</p>
+          <p class="why">좌상단 작은 세리프 로고, 우상단 'Menu' 하나, 가운데 굵은 한 문장, 그 아래 큰 제품 컷 한 장. 정보를 지운 만큼 사진이 커지고, 사진이 곧 실력으로 읽힙니다.</p>
+          <dl class="meta">
+            <dt>제품군</dt><dd>소비자 전자·생활용품·하드웨어 (스타트업~대기업)</dd>
+            <dt>구성</dt><dd>흰 바탕, 화면당 작품 1점, 텍스트는 문장 하나·캡션 하나. 내비는 메뉴 한 줄로 접음</dd>
+            <dt>타입</dt><dd>세리프 로고 + 굵은 산세리프 문장. 본문 없음</dd>
+          </dl>
+          <p class="credit">스크린샷 © Branch Creative · <a href="https://branchcreative.com/" target="_blank" rel="noopener">출처</a></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://www.industrialfacility.com/" target="_blank" rel="noopener">
+          <img src="shots/industrialfacility.jpg" alt="Industrial Facility 홈페이지 화면" loading="lazy" width="1000" height="492" />
+        </a>
+        <div class="body">
+          <div class="titlerow"><h3>Industrial Facility</h3><span class="tag">UK · London</span></div>
+          <p class="host"><a href="https://www.industrialfacility.com/" target="_blank" rel="noopener">industrialfacility.com</a></p>
+          <p class="oneline">제품 박물관처럼 — 오브제 하나와 한 줄 캡션.</p>
+          <p class="why">샘 쿤스·김 콜린 계열의 정갈한 극단. 화면 중앙에 물체 하나, 아래에 "Silicone ring, MUJI, Japan" 같은 한 줄. 브랜드 이름을 캡션에 붙이는 것만으로 신뢰가 생깁니다.</p>
+          <dl class="meta">
+            <dt>제품군</dt><dd>MUJI·Herman Miller·ASUS·&amp;Tradition·Wästberg 등 생활·가구·전자</dd>
+            <dt>구성</dt><dd>거의 흰 바탕, 2줄 워드마크·햄버거 메뉴, 중앙 오브제 1점 + 캡션. 스크롤하면 다음 오브제</dd>
+            <dt>타입</dt><dd>작은 산세리프 한 종류, 캡션도 같은 크기. 색은 물체 색뿐</dd>
+          </dl>
+          <p class="credit">스크린샷 © Industrial Facility · <a href="https://www.industrialfacility.com/" target="_blank" rel="noopener">출처</a></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://unichest.co.kr/" target="_blank" rel="noopener">
+          <img src="shots/unichest.jpg" alt="유니체스트 홈페이지 화면" loading="lazy" width="1000" height="492" />
+        </a>
+        <div class="body">
+          <div class="titlerow"><h3>유니체스트 UNICHEST</h3><span class="tag kr">KR</span></div>
+          <p class="host"><a href="https://unichest.co.kr/" target="_blank" rel="noopener">unichest.co.kr</a></p>
+          <p class="oneline">국내 B2B 제품 디자인회사의 표준 — 큰 렌더 + 담백한 문장.</p>
+          <p class="why">흰 바탕에 자간 넓힌 워드마크, 오른쪽으로 흩어진 내비, 첫 화면은 제품 렌더 한 장. 국내 제조사·대기업 담당자가 가장 익숙하게 읽는 형식이라 <b>국내 의뢰엔 안전한 선택</b>입니다.</p>
+          <dl class="meta">
+            <dt>제품군</dt><dd>헬스케어·로보틱스·생활가전·반도체 장비·뷰티 (삼성디스플레이·코웨이·롯데케미칼 등)</dd>
+            <dt>구성</dt><dd>상단 워드마크 + 넓게 띄운 메뉴, 첫 화면 풀폭 렌더, 이어 프로젝트 카드(클라이언트·분야·연도)와 프로세스 소개</dd>
+            <dt>타입</dt><dd>얇은 산세리프 한 종류, 영문 대문자 라벨 + 국문 본문. 회색조 배경에 제품 색만</dd>
+          </dl>
+          <p class="credit">스크린샷 © 유니체스트 · <a href="https://unichest.co.kr/" target="_blank" rel="noopener">출처</a></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://bkid.co/" target="_blank" rel="noopener">
+          <img src="shots/bkid.jpg" alt="BKID 홈페이지 화면" loading="lazy" width="1000" height="492" />
+        </a>
+        <div class="body">
+          <div class="titlerow"><h3>BKID</h3><span class="tag kr">KR</span></div>
+          <p class="host"><a href="https://bkid.co/" target="_blank" rel="noopener">bkid.co</a></p>
+          <p class="oneline">작품만 남긴 화면 — 로고와 메뉴를 구석에 밀어낸 이미지 슬라이더.</p>
+          <p class="why">홈은 흰 회색 바탕에 구석구석 붙은 최소 내비와 화면 폭을 가득 채운 이미지 슬라이더 하나뿐. 설명을 다 걷어내고 <b>"사진이 곧 포트폴리오"</b>로 가는 극단적인 예입니다.</p>
+          <dl class="meta">
+            <dt>제품군</dt><dd>Alessi·SoftBank·현대차 애드기어·의료기기·조명 등 가전·생활·산업</dd>
+            <dt>구성</dt><dd>첫 화면은 슬라이더 한 줄, 작품 목록 페이지는 한 줄에 한 작품씩 큰 이미지. 필터로 카테고리 구분</dd>
+            <dt>타입</dt><dd>아주 작은 산세리프 라벨과 대문자 워드마크. 색은 이미지가 전부</dd>
+          </dl>
+          <p class="credit">스크린샷 © BKID · <a href="https://bkid.co/" target="_blank" rel="noopener">출처</a> · 작품 목록 페이지는 내 브라우저에서 이미지가 그려지지 않아 첫 화면만 캡처했습니다.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ B ============ -->
+<section class="axis" id="axis-b">
+  <div class="wrap">
+    <div class="axis-head">
+      <div class="axis-letter">B<small>Grid index</small></div>
+      <div>
+        <h2>격자 인덱스 — 크기 다른 카드로 한눈에 훑기</h2>
+        <p>작품을 카드로 늘어놓고 카드마다 "클라이언트 · 프로젝트 · 분야" 한 줄을 붙이는 구성.
+           한 화면에 여러 개를 보여 주니 <b>작업의 폭(가전·패키지·UI)</b>을 한 번에 전달하기 좋고, 작품 수가 적어도 그럭저럭 채워 보입니다.</p>
+        <p class="who">3곳 · 국내 1 · 해외 2</p>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <article class="card">
+        <a class="shot" href="https://eskildhansen.com/" target="_blank" rel="noopener">
+          <img src="shots/eskildhansen-work.jpg" alt="Eskild Hansen Design Studio 작업 격자 화면" loading="lazy" width="1000" height="492" />
+        </a>
+        <div class="body">
+          <div class="titlerow"><h3>Eskild Hansen Design Studio</h3><span class="tag">DK</span></div>
+          <p class="host"><a href="https://eskildhansen.com/" target="_blank" rel="noopener">eskildhansen.com</a></p>
+          <p class="oneline">제품·UX/UI·패키지를 한 격자에 — 요연과 업무 범위가 가장 비슷한 사이트.</p>
+          <p class="why">카드 크기를 일부러 다르게 배열한 벤토 격자에 회색 라운드 카드, 카드마다 <b>클라이언트 · 프로젝트 · 분야</b>가 붙습니다. 산업디자인·UX/UI·패키지·브랜드를 한 사이트에서 같이 보여 주는 드문 예라 참고 가치가 큽니다.</p>
+          <dl class="meta">
+            <dt>제품군</dt><dd>의료기기(Norlase)·조명·전동자전거·스피커 등 + UX/UI·패키지</dd>
+            <dt>구성</dt><dd>첫 화면 대형 활자 문장 + 빨간 포인트, 스크롤하면 크기가 다른 회색 카드 격자, 하단에 서비스·연락</dd>
+            <dt>타입</dt><dd>아주 크고 굵은 산세리프(흑→회색 그라데이션), 라벨은 작은 대문자. 흰 바탕 + 붉은 포인트 1색</dd>
+          </dl>
+          <p class="credit">스크린샷 © Eskild Hansen Design Studio · <a href="https://eskildhansen.com/" target="_blank" rel="noopener">출처</a></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://www.raakdesign.com/" target="_blank" rel="noopener">
+          <img src="shots/raak.jpg" alt="RAAK Design Studio 홈페이지 화면" loading="lazy" width="1000" height="492" />
+        </a>
+        <div class="body">
+          <div class="titlerow"><h3>RAAK Design Studio</h3><span class="tag">BE</span></div>
+          <p class="host"><a href="https://www.raakdesign.com/" target="_blank" rel="noopener">raakdesign.com</a></p>
+          <p class="oneline">가운데 큰 한 문장, 아래로 라운드 카드가 옆으로 흘러나가는 구성.</p>
+          <p class="why">"From idea to manufacturing." 한 줄을 화면 한가운데 두고, 바로 아래에 제품 카드 4장을 화면 밖으로 잘리게 늘어놓습니다. 카드가 잘려 보이는 것만으로 <b>"더 있다"</b>는 신호가 됩니다. 아래에 고객사 로고와 숫자(110+ 등) 블록.</p>
+          <dl class="meta">
+            <dt>제품군</dt><dd>생활가전·의료·모빌리티·식음료 패키지(Aperol)·스포츠용품</dd>
+            <dt>구성</dt><dd>흰 바탕, 중앙 정렬 헤드라인 + 회색 서브카피, 4열 카드 레일, 로고 월, 숫자 지표, 연락 CTA</dd>
+            <dt>타입</dt><dd>깔끔한 산세리프 하나, 굵기만 다르게. 연한 회색 카드 배경에 제품 렌더</dd>
+          </dl>
+          <p class="credit">스크린샷 © RAAK Design Studio · <a href="https://www.raakdesign.com/" target="_blank" rel="noopener">출처</a></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://www.designuno.kr/works" target="_blank" rel="noopener">
+          <img src="shots/designuno.jpg" alt="디자인유노 포트폴리오 화면" loading="lazy" width="1000" height="492" />
+        </a>
+        <div class="body">
+          <div class="titlerow"><h3>디자인유노</h3><span class="tag kr">KR</span></div>
+          <p class="host"><a href="https://www.designuno.kr/works" target="_blank" rel="noopener">designuno.kr/works</a></p>
+          <p class="oneline">국내 실무형 포트폴리오 페이지 — 2열 큰 이미지 + 검색.</p>
+          <p class="why">로고는 작게, 메뉴는 오른쪽에 흩어 놓고 그 아래 2열로 큰 제품 이미지를 계속 쌓습니다. 작품마다 검색이 붙어 있어 <b>로봇·산업장비·뷰티처럼 분야가 넓은 회사</b>가 정리해 보이는 방식입니다.</p>
+          <dl class="meta">
+            <dt>제품군</dt><dd>협동로봇·공기청정 로봇·무선청소기·반도체 장비·뷰티 디바이스·의료기기</dd>
+            <dt>구성</dt><dd>상단 얇은 헤더 + 포트폴리오 라벨 + 검색창, 2열 이미지 그리드, 페이지 번호. 각 작품은 상세 페이지로</dd>
+            <dt>타입</dt><dd>영문 대문자 라벨만. 흰 바탕, 제품 렌더 배경도 거의 회색조</dd>
+          </dl>
+          <p class="credit">스크린샷 © 디자인유노 · <a href="https://www.designuno.kr/works" target="_blank" rel="noopener">출처</a></p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ C ============ -->
+<section class="axis" id="axis-c">
+  <div class="wrap">
+    <div class="axis-head">
+      <div class="axis-letter">C<small>One-page story</small></div>
+      <div>
+        <h2>한 페이지 스크롤 — 소개 → 프로세스 → 작업 → 연락</h2>
+        <p>페이지를 나누지 않고 한 장에 다 담고, 스크롤로 이야기를 이어 가는 구성.
+           <b>승한님이 만들려는 "한 장짜리 페이지"와 구조가 가장 가깝습니다.</b> 무엇을 어떤 순서로 놓을지 참고하기 좋습니다.</p>
+        <p class="who">3곳 · 국내 3</p>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <article class="card">
+        <a class="shot" href="https://mandurm.com/" target="_blank" rel="noopener">
+          <img src="shots/mandurm.jpg" alt="만듦 홈페이지 화면" loading="lazy" width="1000" height="492" />
+        </a>
+        <div class="body">
+          <div class="titlerow"><h3>만듦 mandurm</h3><span class="tag kr">KR</span></div>
+          <p class="host"><a href="https://mandurm.com/" target="_blank" rel="noopener">mandurm.com</a></p>
+          <p class="oneline">한 장에 다 담은 국내 사무소 — 첫 문장으로 일의 범위를 끝내는 방식.</p>
+          <p class="why">첫 화면 어두운 사진 위에 "설계도 회로도 목업도, 한 팀에서 끝냅니다" 한 줄과 버튼 둘. 아래로 스크롤하며 프로세스·작업·연락이 한 페이지에 이어집니다. <b>문장 하나로 무엇을 해 주는 곳인지 끝내는 카피</b>가 배울 점입니다.</p>
+          <dl class="meta">
+            <dt>제품군</dt><dd>제품 설계(기구·전자·목업) 사무소 — 로봇 하우징·휠체어·생활가전 등 제품 설계 사례</dd>
+            <dt>구성</dt><dd>어두운 풀블리드 히어로 + 큰 국문 헤드라인 + CTA 2개, 이후 섹션별 스크롤. 우하단 다크/라이트 전환</dd>
+            <dt>타입</dt><dd>굵은 국문 산세리프, 메뉴에 영문 소제목 병기. 검정·흰색 두 색</dd>
+          </dl>
+          <p class="credit">스크린샷 © 만듦 · <a href="https://mandurm.com/" target="_blank" rel="noopener">출처</a> · 디자인 스튜디오가 아니라 <b>제품설계(기구·전자)</b> 사무소입니다. 구조 참고용으로 넣었습니다.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://objectwithname.com/" target="_blank" rel="noopener">
+          <img src="shots/objectwithname.jpg" alt="Object with Name 홈페이지 화면" loading="lazy" width="1000" height="492" />
+        </a>
+        <div class="body">
+          <div class="titlerow"><h3>Object with Name</h3><span class="tag kr">KR</span></div>
+          <p class="host"><a href="https://objectwithname.com/" target="_blank" rel="noopener">objectwithname.com</a></p>
+          <p class="oneline">이미지와 설명을 번갈아 — 작업마다 짧은 이야기를 붙이는 한 장.</p>
+          <p class="why">큰 사진 옆에 "에어비앤비 / 강연대 / …" 같은 짧은 문단을 나란히 두고, 아래로 작업이 이어집니다. 끝에는 스튜디오 소개·작업·인덱스·연락을 4열로 정리한 푸터. <b>설명을 붙여도 지저분해지지 않는 배치</b>의 좋은 예입니다.</p>
+          <dl class="meta">
+            <dt>제품군</dt><dd>가구(에어비앤비 오피스)·욕실(Artize)·가습기(blend)·헬스케어·브랜딩·3D 비주얼</dd>
+            <dt>구성</dt><dd>한 장 스크롤: 작업 이미지 + 설명 문단 반복 → 스튜디오 소개 → 4열 푸터 인덱스</dd>
+            <dt>타입</dt><dd>국문·영문 혼용, 제목은 영문 대문자 라벨 + 국문 문단. 아이보리 바탕에 사진 색</dd>
+          </dl>
+          <p class="credit">스크린샷 © Object with Name · <a href="https://objectwithname.com/" target="_blank" rel="noopener">출처</a></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://saidii.co.kr/" target="_blank" rel="noopener">
+          <img src="shots/saidii.jpg" alt="DESIGN SAIDII 포트폴리오 화면" loading="lazy" width="1000" height="492" />
+        </a>
+        <div class="body">
+          <div class="titlerow"><h3>DESIGN SAIDII</h3><span class="tag kr">KR</span></div>
+          <p class="host"><a href="https://saidii.co.kr/" target="_blank" rel="noopener">saidii.co.kr</a></p>
+          <p class="oneline">국내 영업형 — 선언 문장, 실적 카드, 문의 버튼을 한 페이지에.</p>
+          <p class="why">"출시되어 경쟁하지 못하는 제품디자인은 하지 않습니다" 같은 선언을 상단 띠에 깔고 연락처를 함께 노출합니다. 아래로 3열 작품 카드에 <b>CLIENT · TITLE · PERIOD</b>를 붙여 실적을 표처럼 쌓습니다. 국내 고객이 신뢰하는 구성.</p>
+          <dl class="meta">
+            <dt>제품군</dt><dd>전기차 충전기·의료기기·반도체 장비·스마트홈·주방가전 (현대차·KT·Anker 등)</dd>
+            <dt>구성</dt><dd>헤더 + 선언 띠 + 히어로 영상 + 3열 작품 카드(클라이언트·품목·기간) + 프로세스·문의</dd>
+            <dt>타입</dt><dd>굵은 국문 산세리프 헤드라인, 작품 메타는 영문 대문자. 흰 바탕</dd>
+          </dl>
+          <p class="credit">스크린샷 © DESIGN SAIDII · <a href="https://saidii.co.kr/" target="_blank" rel="noopener">출처</a> · 첫 화면 영상은 정지 화면으로만 잡혀 작품 카드 부분을 캡처했습니다.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ D ============ -->
+<section class="axis" id="axis-d">
+  <div class="wrap">
+    <div class="axis-head">
+      <div class="axis-letter">D<small>Typographic</small></div>
+      <div>
+        <h2>활자 중심 에디터리얼 — 문장과 여백으로 승부</h2>
+        <p>사진보다 활자 크기·굵기·자간으로 시선을 잡는 구성. 작업 수가 적거나, 사진이 아직 약할 때 <b>사진을 숨기지 않고도 사이트가 강해 보이는</b> 방식입니다.</p>
+        <p class="who">3곳 · 해외 3</p>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <article class="card">
+        <a class="shot" href="https://studio-storti.de/en/" target="_blank" rel="noopener">
+          <img src="shots/storti.jpg" alt="Studio Storti 홈페이지 화면" loading="lazy" width="1000" height="492" />
+        </a>
+        <div class="body">
+          <div class="titlerow"><h3>Studio Storti</h3><span class="tag">DE</span></div>
+          <p class="host"><a href="https://studio-storti.de/en/" target="_blank" rel="noopener">studio-storti.de</a></p>
+          <p class="oneline">어두운 바탕에 활자만으로 서는 사이트 — 형광 라임 한 점.</p>
+          <p class="why">검정에 가까운 배경, 아주 얇은 대문자 활자, 한 점의 라임 색. 사진 없이도 "수상·클라이언트·프로세스"가 줄줄이 읽히고, 케이스 섹션에서 방법론을 문장으로 설명합니다. <b>어둡고 단단한 인상</b>을 원할 때.</p>
+          <dl class="meta">
+            <dt>제품군</dt><dd>ZYLISS 주방용품·Kärcher·Gaggenau 등 생활가전·주방·산업</dd>
+            <dt>구성</dt><dd>어두운 히어로 → 하이라이트 카드 → 케이스 4개 → 수상 띠 → 뉴스 → 푸터 CTA</dd>
+            <dt>타입</dt><dd>얇은 대문자 산세리프를 크기 차이로만 위계. 라임 1색 포인트, 나머지는 무채색</dd>
+          </dl>
+          <p class="credit">스크린샷 © STUDIO STORTI · <a href="https://studio-storti.de/en/" target="_blank" rel="noopener">출처</a></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://mapprojectoffice.com/" target="_blank" rel="noopener">
+          <img src="shots/mapproject.jpg" alt="Map Project Office 홈페이지 첫 화면" loading="lazy" width="1000" height="492" />
+        </a>
+        <div class="body">
+          <div class="titlerow"><h3>Map Project Office</h3><span class="tag">UK · London</span></div>
+          <p class="host"><a href="https://mapprojectoffice.com/" target="_blank" rel="noopener">mapprojectoffice.com</a></p>
+          <p class="oneline">워드마크를 화면 폭에 펼친 첫 화면, 그리고 목록형 인덱스.</p>
+          <p class="why">첫 화면은 흰 바탕에 회사 이름만 폭을 가르며 펼쳐지고, 아래로 내려가면 "클라이언트 / 프로젝트 / +" 세 칸짜리 <b>텍스트 목록 인덱스</b>가 이어집니다. 사진 없이도 정리돼 보이는 목록형의 교과서.</p>
+          <dl class="meta">
+            <dt>제품군</dt><dd>가전·가구·운송수단 등 산업디자인 (구글 자율주행차 협업으로 알려진 런던 스튜디오)</dd>
+            <dt>구성</dt><dd>활자 스플래시 → 풀블리드 영상 → 프로젝트 목록(클라이언트·이름·＋) → 정보·연락</dd>
+            <dt>타입</dt><dd>얇은 산세리프 대문자, 자간 넓게. 흑백만 사용</dd>
+          </dl>
+          <p class="credit">스크린샷 © Map Project Office · <a href="https://mapprojectoffice.com/" target="_blank" rel="noopener">출처</a> · 작품 이미지·영상이 내 브라우저에서 검게만 잡혀 첫 화면만 캡처했습니다.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://studiofifield.com/" target="_blank" rel="noopener">
+          <img src="shots/fifield.jpg" alt="Studio Fifield 홈페이지 화면" loading="lazy" width="1000" height="492" />
+        </a>
+        <div class="body">
+          <div class="titlerow"><h3>Studio Fifield</h3><span class="tag">IT · Milan</span></div>
+          <p class="host"><a href="https://studiofifield.com/" target="_blank" rel="noopener">studiofifield.com</a></p>
+          <p class="oneline">2010년대 기업형 — 긴 소개 문단 + 제품 썸네일. 지금 보면 올드합니다.</p>
+          <p class="why">가운데 로고, 오른쪽 3개 메뉴, 초록 포인트 제목, 그리고 <b>3문단짜리 회사 소개</b>가 먼저 나옵니다. 대기업 구매 담당자가 익숙한 형식이지만 요즘 기준으로는 답답합니다. "무엇을 피할지" 비교용으로 넣었습니다.</p>
+          <dl class="meta">
+            <dt>제품군</dt><dd>사무용 가구(Allsteel·BioFit)·의료기기(Hamilton Medical)·소비재·GUI/UX</dd>
+            <dt>구성</dt><dd>헤더 + 소개 문단 + 3열 썸네일 + 푸터에 분야별 작품 목록 전부 나열</dd>
+            <dt>타입</dt><dd>산세리프 본문 다량, 초록(#7bb342 계열) 포인트. 사진은 흰 배경 제품 컷</dd>
+          </dl>
+          <p class="credit">스크린샷 © Studio Fifield · <a href="https://studiofifield.com/" target="_blank" rel="noopener">출처</a></p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ etc ============ -->
+<section class="note" id="etc">
+  <div class="wrap">
+    <h2>확인 메모 — 스크린샷을 못 얻은 곳</h2>
+    <p>주소는 열렸지만 내 브라우저에서 작품 이미지가 그려지지 않거나(자동 스크린샷이 빈 화면), 보안 연결이 막혀 카드에 넣지 못한 곳입니다. 승한님 브라우저에서는 정상으로 보일 수 있으니 직접 열어 보셔도 됩니다. 순서대로 다시 확인해 볼 만한 곳은 <b>VLND</b>와 <b>Nendo</b>입니다.</p>
+    <ul class="failed">
+      <li><a href="https://vlndstudio.com/" target="_blank" rel="noopener">vlndstudio.com</a><span>국내. 3열 얇은 격자에 로고를 가운데 둔 구성이 좋은데, 이미지가 전부 깨져 나와 캡처 불가. (코웨이·에브리봇·원플러스 등 생활가전 중심)</span></li>
+      <li><a href="https://www.nendo.jp/en/" target="_blank" rel="noopener">nendo.jp</a><span>일본. 흑백 격자 인덱스로 유명하지만 JS 렌더가 끝나지 않아 빈 화면만 잡힘.</span></li>
+      <li><a href="https://www.plus-ex.com/" target="_blank" rel="noopener">plus-ex.com</a><span>국내 대표 UX·제품 스튜디오. WebGL 중심이라 이미지가 회색으로만 잡힘. 인터랙션이 무거운 쪽이라 이번 목적엔 우선순위 낮음.</span></li>
+      <li><a href="https://www.officeforproductdesign.com/" target="_blank" rel="noopener">officeforproductdesign.com</a><span>홍콩. 작품 그리드가 스크립트로만 그려져 캡처 시 빈 목록.</span></li>
+      <li><a href="https://layer.design/" target="_blank" rel="noopener">layer.design</a><span>영국. SSL/터널 오류로 이 환경에서 접속 실패.</span></li>
+      <li><a href="https://www.robotfood.com/" target="_blank" rel="noopener">robotfood.com</a><span>영국 패키지 전문. SSL 프로토콜 오류로 접속 실패.</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>이 페이지에 대해.</b> 각 사이트의 화면은 소개 목적으로만 캡처했고 저작권은 각 스튜디오에 있습니다(카드마다 출처 링크 표기).
+       여기 담긴 것은 남의 사이트를 베끼기 위한 파일이 아니라 <b>구성과 결만 참고</b>하기 위한 것입니다. 실제 페이지는 이 구조를 참고해 새로 만듭니다.</p>
+    <p>링크는 2026-12-16에 직접 열어 확인했고, 그때 열리지 않은 곳은 위 '확인 메모'에 따로 적었습니다. 확인하지 못한 사실은 추측으로 채우지 않았습니다.</p>
+    <p>요연 · 정승한 · 레퍼런스 정리 2026-12-16</p>
+  </div>
+</footer>
+
+</body>
+</html>

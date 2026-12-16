@@ -418,16 +418,23 @@ h2{
 }
 .copybtn:active{transform:scale(.97);background:rgba(124,28,43,.08)}
 .copymsg{font-size:12px;color:var(--page-dim);min-height:1em}
-.formbtn{
-  display:inline-flex;align-items:center;gap:5px;
-  font-size:12.5px;letter-spacing:.02em;line-height:1;min-height:34px;
-  padding:0 15px;border-radius:999px;text-decoration:none;white-space:nowrap;
-  color:#f7eddd;background:var(--wine);border:1px solid var(--wine);
-  transition:background .15s,transform .1s;
+.syncline{
+  display:inline-flex;align-items:center;gap:7px;margin:12px 0 0;
+  font-size:12px;letter-spacing:.02em;line-height:1.4;color:var(--page-dim);
+  font-variant-numeric:tabular-nums;
 }
-.formbtn .arw{font-family:"Bodoni Moda",Georgia,serif;font-size:13px;line-height:1;letter-spacing:0}
-.formbtn:active{transform:scale(.97);background:#651623}
-.formbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.syncline .syncdot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:0 0 auto;opacity:.8}
+.syncline[data-state="synced"],.syncline[data-state="saved"]{color:#336e48}
+.syncline[data-state="synced"] .syncdot,.syncline[data-state="saved"] .syncdot{background:#3f8f5a;opacity:1}
+.syncline[data-state="saving"] .syncdot{animation:syncPulse 1s ease-in-out infinite}
+@keyframes syncPulse{0%,100%{opacity:.3}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){ .syncline .syncdot{animation:none} }
+.syncline[data-state="error"]{color:#a33636}
+.syncline[data-state="error"] .syncdot{background:#c04a4a;opacity:1}
+@media (prefers-color-scheme: dark){
+  .syncline[data-state="synced"],.syncline[data-state="saved"]{color:#8fd3a3}
+  .syncline[data-state="error"]{color:#f09595}
+}
 </style>
 </head>
 <body>
@@ -440,6 +447,7 @@ h2{
       <span><span class="k">합계</span> <b>64.5만 원</b></span>
       <span><span class="k">순서</span> <b>1 → 9</b></span>
     </div>
+    <p class="syncline" id="syncTop" data-state="loading" role="status" aria-live="polite"><span class="syncdot" aria-hidden="true"></span><span id="syncTopText">노션에서 불러오는 중…</span></p>
   </header>
 
   <div class="bar">
@@ -481,7 +489,6 @@ h2{
 
   <div class="copybar">
     <button type="button" class="copybtn" id="copyRec">내 기록 복사</button>
-    <a class="formbtn" href="https://yoyeondesign.notion.site/4388382a982f803eae5dd6e1537968ed?pvs=105" target="_blank" rel="noopener noreferrer">모임 후기 남기기 <span class="arw" aria-hidden="true">↗</span></a>
     <span class="copymsg" id="copyMsg" role="status" aria-live="polite"></span>
   </div>
 
@@ -535,7 +542,7 @@ h2{
       </div>
     </div>
     <div class="modal-foot">
-      <span class="modal-hint">바뀐 내용은 자동 저장돼요</span>
+      <span class="modal-hint" id="modalHint">바뀐 내용은 노션에 자동 저장돼요</span>
       <div class="modal-act">
         <button type="button" class="mbtn-ghost" id="tasterDismiss">닫기</button>
         <button type="button" class="mbtn-ok" id="tasterOk">저장</button>
@@ -677,6 +684,152 @@ h2{
   }
   function saveRecords(){
     try{ localStorage.setItem(STORE_KEY, JSON.stringify(records)); }catch(e){}
+  }
+
+  /* ── Notion sync via Vercel serverless API ── */
+  var API_BASE = 'https://wine-1217-reviews-api.vercel.app';
+  var PENDING_KEY = 'wine1217.sync.pending.v1';
+  var syncTop = document.getElementById('syncTop');
+  var syncTopText = document.getElementById('syncTopText');
+  var modalHint = document.getElementById('modalHint');
+  var pending = {};
+  try{
+    var storedPending = JSON.parse(localStorage.getItem(PENDING_KEY) || '{}');
+    if(storedPending && typeof storedPending === 'object' && !Array.isArray(storedPending)) pending = storedPending;
+  }catch(e){ pending = {}; }
+  var syncState = 'loading';
+  var flushTimer = null;
+  var flushing = false;
+
+  function timeText(){
+    var d = new Date();
+    var h = d.getHours(), m = d.getMinutes();
+    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+  }
+  function setSync(state){
+    syncState = state;
+    var label = ({
+      loading: '노션에서 불러오는 중…',
+      synced: '노션과 동기화됨 ✓ ' + timeText(),
+      saving: '노션에 저장 중…',
+      saved: '노션 저장됨 ✓ ' + timeText(),
+      error: '노션 연결이 끊겼어요 — 기기에는 저장됨'
+    })[state] || '';
+    if(syncTop){
+      syncTop.setAttribute('data-state', state);
+      if(syncTopText) syncTopText.textContent = label;
+    }
+    if(modalHint){
+      modalHint.textContent = state === 'saving' ? '노션에 저장 중…'
+        : (state === 'saved' || state === 'synced') ? '노션 저장됨 ✓'
+        : state === 'error' ? '노션 저장 실패 — 기기에는 저장됨'
+        : '바뀐 내용은 노션에 자동 저장돼요';
+    }
+  }
+  function savePending(){
+    try{
+      if(Object.keys(pending).length) localStorage.setItem(PENDING_KEY, JSON.stringify(pending));
+      else localStorage.removeItem(PENDING_KEY);
+    }catch(e){}
+  }
+  function queueChange(wineNo, name, immediate){
+    if(!API_BASE) return;
+    var wi = String(wineNo);
+    var w = records[wi];
+    var p = w && w.people ? w.people[name] : null;
+    var key = wi + '\u0000' + name;
+    if(p) pending[key] = {wineNo: wi, name: name, buy: p.buy, rating: p.rating, note: p.note};
+    else pending[key] = {wineNo: wi, name: name, 'delete': true};
+    savePending();
+    setSync('saving');
+    clearTimeout(flushTimer);
+    flushTimer = setTimeout(flush, immediate ? 30 : 900);
+  }
+  function flushNow(){
+    clearTimeout(flushTimer);
+    if(Object.keys(pending).length) flush();
+    else if(syncState === 'saving') setSync('saved');
+  }
+  function flush(){
+    if(flushing){ clearTimeout(flushTimer); flushTimer = setTimeout(flush, 250); return; }
+    var keys = Object.keys(pending);
+    if(!keys.length){
+      if(syncState === 'saving') setSync('saved');
+      return;
+    }
+    var key = keys[0];
+    var payload = pending[key];
+    flushing = true;
+    fetch(API_BASE + '/api/reviews', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function(data){
+      if(!data || !data.ok) throw new Error('bad response');
+      flushing = false;
+      if(pending[key] === payload){ delete pending[key]; savePending(); }
+      if(Object.keys(pending).length){ clearTimeout(flushTimer); flushTimer = setTimeout(flush, 60); }
+      else setSync('saved');
+    }).catch(function(){
+      flushing = false;
+      setSync('error');
+      clearTimeout(flushTimer);
+      flushTimer = setTimeout(flush, 6000);
+    });
+  }
+  function applyServerReviews(reviews){
+    var seen = {};
+    Object.keys(reviews || {}).forEach(function(wi){
+      var people = reviews[wi];
+      if(!people || typeof people !== 'object') return;
+      Object.keys(people).forEach(function(n){
+        if(NAMES.indexOf(n) < 0) return;
+        var key = String(wi) + '\u0000' + n;
+        if(pending[key]) return;
+        var src = people[n] || {};
+        var buy = (src.buy === 'yes' || src.buy === 'mid' || src.buy === 'no') ? src.buy : null;
+        var rating = (typeof src.rating === 'number' && src.rating >= 0 && src.rating <= 5) ? Math.round(src.rating) : 0;
+        var note = typeof src.note === 'string' ? src.note : '';
+        var w = getWine(wi);
+        w.people[n] = {buy: buy, rating: rating, note: note};
+        seen[key] = true;
+      });
+    });
+    Object.keys(records).forEach(function(wi){
+      var w = records[wi];
+      if(!w || !w.people) return;
+      Object.keys(w.people).forEach(function(n){
+        var key = String(wi) + '\u0000' + n;
+        if(!seen[key] && !pending[key]) delete w.people[n];
+      });
+    });
+    saveRecords();
+    cards.forEach(paintCard);
+    if(current === 'tasted') applyFilter();
+    if(activeCard && modal && !modal.hidden) paintModal();
+  }
+  function pullFromServer(){
+    if(!API_BASE) return;
+    setSync('loading');
+    fetch(API_BASE + '/api/reviews', {cache: 'no-store'}).then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function(data){
+      if(!data || !data.ok || !data.reviews) throw new Error('bad response');
+      applyServerReviews(data.reviews);
+      if(Object.keys(pending).length){
+        setSync('saving');
+        clearTimeout(flushTimer);
+        flushTimer = setTimeout(flush, 60);
+      }else{
+        setSync('synced');
+      }
+    }).catch(function(){
+      setSync('error');
+    });
   }
   function hasVisible(){
     for(var k = 0; k < cards.length; k++){ if(!cards[k].hidden) return true; }
@@ -854,6 +1007,7 @@ h2{
         saveRecords();
         paintCard(activeCard);
         if(current === 'tasted') applyFilter();
+        queueChange(activeCard.dataset.i, n, true);
       }
       activeName = n;
       paintModal();
@@ -870,6 +1024,7 @@ h2{
       saveRecords();
       paintModal();
       paintCard(activeCard);
+      queueChange(activeCard.dataset.i, activeName, true);
     });
   });
 
@@ -884,6 +1039,7 @@ h2{
       saveRecords();
       paintModal();
       paintCard(activeCard);
+      queueChange(activeCard.dataset.i, activeName, true);
     });
   });
 
@@ -896,23 +1052,28 @@ h2{
     saveRecords();
     paintModal();
     paintCard(activeCard);
+    queueChange(activeCard.dataset.i, activeName, false);
   });
 
   if(removeBtn) removeBtn.addEventListener('click', function(){
     if(!activeCard || !activeName) return;
-    var w = getWine(activeCard.dataset.i);
-    delete w.people[activeName];
+    var i = activeCard.dataset.i;
+    var n = activeName;
+    var w = getWine(i);
+    delete w.people[n];
     saveRecords();
-    var rest = peopleNames(activeCard.dataset.i);
+    var rest = peopleNames(i);
     activeName = rest.length ? rest[0] : null;
     paintCard(activeCard);
     paintModal();
     if(current === 'tasted') applyFilter();
+    queueChange(i, n, true);
   });
 
-  [closeBtn, dismissBtn, okBtn].forEach(function(b){
+  [closeBtn, dismissBtn].forEach(function(b){
     if(b) b.addEventListener('click', closeModal);
   });
+  if(okBtn) okBtn.addEventListener('click', function(){ flushNow(); closeModal(); });
   if(modal) modal.addEventListener('click', function(ev){
     if(ev.target === modal) closeModal();
   });
@@ -986,6 +1147,7 @@ h2{
 
   cards.forEach(paintCard);
   applyFilter();
+  pullFromServer();
 })();
 </script>
 </body>

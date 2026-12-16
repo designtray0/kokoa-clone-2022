@@ -283,6 +283,63 @@ h2{
   font-size:11.5px;line-height:1.8;color:var(--page-dim);
 }
 .foot b{color:var(--page-ink);font-weight:600}
+
+/* ── my tasting record ── */
+.tasting{margin-top:4px;padding-top:11px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:9px}
+.taste-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.taste-head span{font-size:11px;letter-spacing:.12em;color:var(--ink-2);font-weight:600}
+.taste-head em{font-style:normal;font-size:10.5px;color:var(--ink-2);opacity:.75}
+.taste-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tasted-btn{
+  flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:600;letter-spacing:.02em;line-height:1;
+  display:inline-flex;align-items:center;gap:5px;min-height:32px;
+  padding:0 12px;border-radius:999px;cursor:pointer;
+  color:var(--wine);background:var(--wine-soft);border:1px solid rgba(124,28,43,.38);
+  transition:background .15s,color .15s,border-color .15s,transform .1s;
+}
+.tasted-btn::before{content:"○";font-size:11px;line-height:1}
+.tasted-btn[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:#f7eddd}
+.tasted-btn[aria-pressed="true"]::before{content:"✓"}
+.tasted-btn:active{transform:scale(.97)}
+.stars{display:inline-flex;align-items:center;gap:1px;margin-left:auto}
+.star{
+  appearance:none;-webkit-appearance:none;background:none;border:0;padding:2px 3px;cursor:pointer;
+  font-family:inherit;font-size:21px;line-height:1;color:rgba(122,95,87,.28);
+  transition:color .12s,transform .1s;
+}
+.star.on{color:var(--gold)}
+.star:active{transform:scale(.88)}
+.buyrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lbl{font-size:11.5px;color:var(--ink-2);letter-spacing:.02em;white-space:nowrap;margin-right:2px}
+.buy{
+  font:inherit;font-size:12px;line-height:1;letter-spacing:.01em;min-height:30px;
+  padding:0 11px;border-radius:999px;cursor:pointer;
+  color:var(--ink-2);background:transparent;border:1px solid var(--line);
+  transition:background .15s,color .15s,border-color .15s,transform .1s;
+}
+.buy:active{transform:scale(.97)}
+.buy[aria-pressed="true"][data-v="yes"]{background:var(--wine-soft);border-color:rgba(124,28,43,.55);color:var(--wine);font-weight:600}
+.buy[aria-pressed="true"][data-v="mid"]{background:rgba(169,124,51,.14);border-color:rgba(169,124,51,.62);color:#7b571d;font-weight:600}
+.buy[aria-pressed="true"][data-v="no"]{background:rgba(122,95,87,.13);border-color:rgba(122,95,87,.55);color:#51403b;font-weight:600}
+.note{
+  width:100%;min-height:48px;resize:vertical;display:block;
+  font-family:"Noto Sans KR","Noto Sans",Pretendard,sans-serif;
+  font-size:13.5px;line-height:1.55;color:#241419;
+  background:rgba(255,255,255,.5);border:1px solid var(--line);border-radius:8px;
+  padding:8px 10px;transition:border-color .15s,background .15s,box-shadow .15s;
+}
+.note::placeholder{color:rgba(122,95,87,.6)}
+.note:focus{outline:none;border-color:rgba(124,28,43,.5);background:rgba(255,255,255,.82);box-shadow:0 0 0 2px rgba(124,28,43,.08)}
+
+.copybar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0 0}
+.copybtn{
+  font:inherit;font-size:12.5px;letter-spacing:.02em;line-height:1;min-height:34px;
+  padding:0 14px;border-radius:999px;cursor:pointer;
+  color:var(--page-ink);background:transparent;border:1px solid var(--hero-rule);
+  transition:background .15s,transform .1s;
+}
+.copybtn:active{transform:scale(.97);background:rgba(124,28,43,.08)}
+.copymsg{font-size:12px;color:var(--page-dim);min-height:1em}
 </style>
 </head>
 <body>
@@ -315,20 +372,29 @@ h2{
         <button type="button" data-f="spark">스파클링</button>
         <button type="button" data-f="white">화이트</button>
         <button type="button" data-f="red">레드</button>
+        <button type="button" data-f="tasted">마신 것</button>
       </div>
     </div>
   </div>
 
   <main class="grid">
-<article class="card" id="w1" data-i="1" data-kind="spark"><div class="plate"><img src="images/1.png" alt="루이 로드레 컬렉션 245 병 사진" loading="lazy"><span class="no">01</span><span class="vtag">NV · 2020 베이스</span></div><div class="body"><div class="head"><div class="t"><div class="kindrow"><span class="kk">샴페인</span></div><h2>루이 로드레 컬렉션 245</h2><p class="en">Louis Roederer Collection 245</p></div><div class="price">10만 원<small>₩100,000</small></div></div><div class="facts"><div class="fact"><dt>이름 뜻</dt><dd>창립자 루이 로드레 가문의 245번째 수확(블렌딩)</dd></div><div class="fact"><dt>작황</dt><dd>샹파뉴 역대급 조기 수확·최상급 해</dd></div><div class="fact"><dt>국가·품종</dt><dd>프랑스 · 샤르도네·피노누아·피노뫼니에</dd></div><div class="fact taste"><dt>바디·당도</dt><dd><div class="lv"><em>바디</em><span class="dots"><s class="on"></s><s class="on"></s><s class="on"></s><s></s><s></s></span></div><div class="lv"><em>당도</em><span class="dots"><s class="on"></s><s></s><s></s><s></s><s></s></span></div></dd></div><div class="fact"><dt>특징</dt><dd>사과·배 과실미, 브리오슈와 미네랄</dd></div><div class="fact"><dt>안주</dt><dd>해산물·연어·치즈</dd></div></div><p class="story"><b>스토리</b>100만 원짜리 ‘크리스탈’을 만드는 루이 로드레가 그해 엄선한 포도로 빚어 크리스탈 맛이 나는 샴페인</p><div class="vivrow"><a class="viv" href="https://www.vivino.com/en/louis-roederer-collection-245-champagne-champagne/w/12358649" target="_blank" rel="noopener">Vivino 평점 <b>4.2</b> 보러가기 <span class="arw">↗</span></a></div></div></article>
-<article class="card" id="w2" data-i="2" data-kind="white"><div class="plate"><img src="images/2.png" alt="아뚜알레 소비뇽 블랑 병 사진" loading="lazy"><span class="no">02</span><span class="vtag">2025</span></div><div class="body"><div class="head"><div class="t"><div class="kindrow"><span class="kk">화이트</span></div><h2>아뚜알레 소비뇽 블랑</h2><p class="en">Terre Cevico Attuale Sauvignon Blanc</p></div><div class="price">2.5만 원<small>₩25,000</small></div></div><div class="facts"><div class="fact"><dt>이름 뜻</dt><dd>이탈리아어로 ‘현재의, 지금의’</dd></div><div class="fact"><dt>작황</dt><dd>큰 일교차로 아로마·산도가 뛰어난 해</dd></div><div class="fact"><dt>국가·품종</dt><dd>이탈리아 · 소비뇽 블랑 100%</dd></div><div class="fact taste"><dt>바디·당도</dt><dd><div class="lv"><em>바디</em><span class="dots"><s class="on"></s><s class="on"></s><s></s><s></s><s></s></span></div><div class="lv"><em>당도</em><span class="dots"><s class="on"></s><s></s><s></s><s></s><s></s></span></div></dd></div><div class="fact"><dt>특징</dt><dd>진한 트로피컬 열대과일 향과 상큼한 산도</dd></div><div class="fact"><dt>안주</dt><dd>굴·새우·샐러드</dd></div></div><p class="story"><b>스토리</b>뉴질랜드 쇼블을 겨냥해 이탈리아에서 만든 화이트. 열대과일 향이 진하게 터져 쇼블 팬들에게 인기</p><div class="vivrow"><a class="viv" href="https://www.vivino.com/en/terre-cevico-attuale-sauvignon-blanc/w/12485072" target="_blank" rel="noopener">Vivino 평점 <b>3.9</b> 보러가기 <span class="arw">↗</span></a></div></div></article>
-<article class="card" id="w3" data-i="3" data-kind="red"><div class="plate"><img src="images/3.png" alt="카스티요 데 아레산 가르나차 틴타 병 사진" loading="lazy"><span class="no">03</span><span class="vtag">2024</span></div><div class="body"><div class="head"><div class="t"><div class="kindrow"><span class="kk">레드</span></div><h2>카스티요 데 아레산 가르나차 틴타</h2><p class="en">Castillo de Aresán Garnacha Tinta</p></div><div class="price">3만 원<small>₩30,000</small></div></div><div class="facts"><div class="fact"><dt>이름 뜻</dt><dd>스페인어로 ‘아레산의 성(城)’</dd></div><div class="fact"><dt>작황</dt><dd>서늘한 밤 기온 덕에 신선함이 살아난 해</dd></div><div class="fact"><dt>국가·품종</dt><dd>스페인 · 가르나차 100%</dd></div><div class="fact taste"><dt>바디·당도</dt><dd><div class="lv"><em>바디</em><span class="dots"><s class="on"></s><s class="on"></s><s class="on"></s><s></s><s></s></span></div><div class="lv"><em>당도</em><span class="dots"><s class="on"></s><s></s><s></s><s></s><s></s></span></div></dd></div><div class="fact"><dt>특징</dt><dd>딸기·체리 과실향과 부드러운 목넘김</dd></div><div class="fact"><dt>안주</dt><dd>타파스·피자·닭구이</dd></div></div><p class="story"><b>스토리</b>오크통 대신 고대 로마식 점토 항아리(암포라)에 숙성해, 나무 맛 없이 포도 본연의 과실향이 살아있는 와인</p><div class="vivrow"><a class="viv" href="https://www.vivino.com/en/castillo-de-aresan-garnacha-tinta/w/12623455" target="_blank" rel="noopener">Vivino 평점 <b>4.0</b> 보러가기 <span class="arw">↗</span></a></div></div></article>
-<article class="card" id="w4" data-i="4" data-kind="red"><div class="plate"><img src="images/4.png" alt="브레드 앤 버터 리저브 병 사진" loading="lazy"><span class="no">04</span><span class="vtag">2021</span></div><div class="body"><div class="head"><div class="t"><div class="kindrow"><span class="kk">레드</span></div><h2>브레드 앤 버터 리저브</h2><p class="en">Bread &amp; Butter Reserve Cabernet Sauvignon</p></div><div class="price">6만 원<small>₩60,000</small></div></div><div class="facts"><div class="fact"><dt>이름 뜻</dt><dd>‘빵과 버터’처럼 기본에 충실하고 고소한 풍미가 핵심</dd></div><div class="fact"><dt>작황</dt><dd>산불 없이 응축미 터진 나파 최고 수준 해</dd></div><div class="fact"><dt>국가·품종</dt><dd>미국 · 카베르네 소비뇽 100%</dd></div><div class="fact taste"><dt>바디·당도</dt><dd><div class="lv"><em>바디</em><span class="dots"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s></s></span></div><div class="lv"><em>당도</em><span class="dots"><s class="on"></s><s class="on"></s><s></s><s></s><s></s></span></div></dd></div><div class="fact"><dt>특징</dt><dd>구운 빵·버터·바닐라 향과 진한 과실미</dd></div><div class="fact"><dt>안주</dt><dd>바비큐·버거·크림파스타</dd></div></div><p class="story"><b>스토리</b>이름처럼 구운 빵과 버터 풍미로 유명한 나파 와인. 일반 라인보다 한 단계 위인 리저브급</p><div class="vivrow"><a class="viv" href="https://www.vivino.com/en/bread-and-butter-reserve-cabernet-sauvignon/w/8840998" target="_blank" rel="noopener">Vivino 평점 <b>4.1</b> 보러가기 <span class="arw">↗</span></a></div></div></article>
-<article class="card" id="w5" data-i="5" data-kind="red"><div class="plate"><img src="images/5.png" alt="베룰포 토스카나 IGT 병 사진" loading="lazy"><span class="no">05</span><span class="vtag">2019</span></div><div class="body"><div class="head"><div class="t"><div class="kindrow"><span class="kk">레드</span></div><h2>베룰포 토스카나 IGT</h2><p class="en">Berulfo Toscana IGT</p></div><div class="price">8만 원<small>₩80,000</small></div></div><div class="facts"><div class="fact"><dt>이름 뜻</dt><dd>615년경 토스카나 몬테바르키를 다스린 초대 영주 ‘베룰포’</dd></div><div class="fact"><dt>작황</dt><dd>적기 단비로 완벽히 익은 토스카나 최상급(5/5) 해</dd></div><div class="fact"><dt>국가·품종</dt><dd>이탈리아 · 메를로·산지오베제·카베르네</dd></div><div class="fact taste"><dt>바디·당도</dt><dd><div class="lv"><em>바디</em><span class="dots"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s></s></span></div><div class="lv"><em>당도</em><span class="dots"><s class="on"></s><s></s><s></s><s></s><s></s></span></div></dd></div><div class="fact"><dt>특징</dt><dd>다크체리·자두에 밸런스 좋은 허브향과 벨벳 타닌</dd></div><div class="fact"><dt>안주</dt><dd>돼지 등심·라구파스타·치즈</dd></div></div><p class="story"><b>스토리</b>2025 디캔터 어워즈 90점을 받은 숨은 실력자. 보르도와 이탈리아 품종을 섞은 허브향 밸런스가 일품</p><div class="vivrow"><a class="viv" href="https://www.vivino.com/en/tenuta-scrafana-berulfo-rosso/w/7735299" target="_blank" rel="noopener">Vivino 평점 <b>4.1</b> 보러가기 <span class="arw">↗</span></a></div></div></article>
-<article class="card" id="w6" data-i="6" data-kind="red"><div class="plate"><img src="images/6.png" alt="투 핸즈 벨라스 가든 병 사진" loading="lazy"><span class="no">06</span><span class="vtag">2022</span></div><div class="body"><div class="head"><div class="t"><div class="kindrow"><span class="kk">레드</span></div><h2>투 핸즈 벨라스 가든</h2><p class="en">Two Hands Bella’s Garden Shiraz</p></div><div class="price">8만 원<small>₩80,000</small></div></div><div class="facts"><div class="fact"><dt>이름 뜻</dt><dd>창업자 ‘두 손’의 정성 + 딸 ‘벨라의 정원’</dd></div><div class="fact"><dt>작황</dt><dd>서늘한 여름 덕에 천천히 익어 우아하고 복합미가 살아난(4/5) 해</dd></div><div class="fact"><dt>국가·품종</dt><dd>호주 · 쉬라즈 100%</dd></div><div class="fact taste"><dt>바디·당도</dt><dd><div class="lv"><em>바디</em><span class="dots"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s></span></div><div class="lv"><em>당도</em><span class="dots"><s class="on"></s><s class="on"></s><s></s><s></s><s></s></span></div></dd></div><div class="fact"><dt>특징</dt><dd>블랙베리·후추·다크초콜릿의 스파이시함</dd></div><div class="fact"><dt>안주</dt><dd>양념갈비·바비큐</dd></div></div><p class="story"><b>스토리</b>로버트 파커가 “남반구 최고”라 극찬하고 와인 스펙테이터 100대 와인에 10년 연속 오른 호주 대표 쉬라즈</p><div class="vivrow"><a class="viv" href="https://www.vivino.com/en/two-hands-bella-s-garden-shiraz/w/6162" target="_blank" rel="noopener">Vivino 평점 <b>4.2</b> 보러가기 <span class="arw">↗</span></a></div></div></article>
-<article class="card" id="w7" data-i="7" data-kind="red"><div class="plate"><img src="images/7.png" alt="케이머스 병 사진" loading="lazy"><span class="no">07</span><span class="vtag">2023</span></div><div class="body"><div class="head"><div class="t"><div class="kindrow"><span class="kk">레드</span></div><h2>케이머스</h2><p class="en">Caymus Vineyards Napa Valley Cabernet Sauvignon</p></div><div class="price">14.5만 원<small>₩145,000</small></div></div><div class="facts"><div class="fact"><dt>이름 뜻</dt><dd>나파밸리 개척자 조지 욘트의 옛 영지 ‘란초 케이머스’</dd></div><div class="fact"><dt>작황</dt><dd>서늘한 날씨 덕에 풍년과 최상급 산도가 터진 해</dd></div><div class="fact"><dt>국가·품종</dt><dd>미국 · 카베르네 소비뇽</dd></div><div class="fact taste"><dt>바디·당도</dt><dd><div class="lv"><em>바디</em><span class="dots"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s></span></div><div class="lv"><em>당도</em><span class="dots"><s class="on"></s><s class="on"></s><s></s><s></s><s></s></span></div></dd></div><div class="fact"><dt>특징</dt><dd>카시스·코코아·바닐라와 부드러운 타닌</dd></div><div class="fact"><dt>안주</dt><dd>등심 스테이크·양갈비·보쌈</dd></div></div><p class="story"><b>스토리</b>미국 나파밸리 까베르네 소비뇽의 대명사. 호불호 없이 진하고 부드러운 실패 없는 끝판왕</p><div class="vivrow"><a class="viv" href="https://www.vivino.com/en/caymus-vineyards-cabernet-sauvignon/w/66284" target="_blank" rel="noopener">Vivino 평점 <b>4.6</b> 보러가기 <span class="arw">↗</span></a></div></div></article>
-<article class="card" id="w8" data-i="8" data-kind="red"><div class="plate"><img src="images/8.png" alt="오스틴 호프 병 사진" loading="lazy"><span class="no">08</span><span class="vtag">2022</span></div><div class="body"><div class="head"><div class="t"><div class="kindrow"><span class="kk">레드</span></div><h2>오스틴 호프</h2><p class="en">Austin Hope Paso Robles Cabernet Sauvignon</p></div><div class="price">11만 원<small>₩110,000</small></div></div><div class="facts"><div class="fact"><dt>이름 뜻</dt><dd>창립자 아들 겸 현 와인메이커 ‘오스틴 호프’의 이름</dd></div><div class="fact"><dt>작황</dt><dd>폭염 속 선별 수확으로 타닌이 부드러운(4/5) 해</dd></div><div class="fact"><dt>국가·품종</dt><dd>미국 · 카베르네 소비뇽</dd></div><div class="fact taste"><dt>바디·당도</dt><dd><div class="lv"><em>바디</em><span class="dots"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s></span></div><div class="lv"><em>당도</em><span class="dots"><s class="on"></s><s class="on"></s><s class="on"></s><s></s><s></s></span></div></dd></div><div class="fact"><dt>특징</dt><dd>블랙베리·바닐라·모카 향과 달큰한 여운</dd></div><div class="fact"><dt>안주</dt><dd>스테이크·LA갈비</dd></div></div><p class="story"><b>스토리</b>바로 앞 7번 케이머스 양조가 밑에서 배운 제자가 만든 와인. 합리적인 가격에 스승급 점수(97점)를 받는 청출어람</p><div class="vivrow"><a class="viv" href="https://www.vivino.com/en/austin-hope-austin-hope-cabernet-sauvignon/w/5866389" target="_blank" rel="noopener">Vivino 평점 <b>4.5</b> 보러가기 <span class="arw">↗</span></a></div></div></article>
-<article class="card" id="w9" data-i="9" data-kind="spark"><div class="plate"><img src="images/9.png" alt="프레시넷 꼬든 네그로 병 사진" loading="lazy"><span class="no">09</span><span class="vtag">NV · 피니시/입가심</span></div><div class="body"><div class="head"><div class="t"><div class="kindrow"><span class="kk">스파클링</span></div><h2>프레시넷 꼬든 네그로</h2><p class="en">Freixenet Cordon Negro Brut</p></div><div class="price">1.5만 원<small>₩15,000</small></div></div><div class="facts"><div class="fact"><dt>이름 뜻</dt><dd>포도밭 별명 ‘물푸레나무 숲’ + 병의 ‘검은 띠’</dd></div><div class="fact"><dt>작황</dt><dd>여러 해 원액을 블렌딩해 해마다 일정한 맛을 내는 논빈티지</dd></div><div class="fact"><dt>국가·품종</dt><dd>스페인 · 마카베오·샤렐로·빠레야다</dd></div><div class="fact taste"><dt>바디·당도</dt><dd><div class="lv"><em>바디</em><span class="dots"><s class="on"></s><s class="on"></s><s></s><s></s><s></s></span></div><div class="lv"><em>당도</em><span class="dots"><s class="on"></s><s></s><s></s><s></s><s></s></span></div></dd></div><div class="fact"><dt>특징</dt><dd>청사과·시트러스 향과 청량한 버블</dd></div><div class="fact"><dt>안주</dt><dd>카나페·튀김·과일</dd></div></div><p class="story"><b>스토리</b>전 세계에서 가장 많이 팔리는 스페인 국민 스파클링. 묵직한 레드 와인들 사이에서 입안을 씻어주는 치트키</p><div class="vivrow"><a class="viv" href="https://www.vivino.com/en/freixenet-cava-cordon-negro-brut/w/1135811" target="_blank" rel="noopener">Vivino 평점 <b>3.6</b> 보러가기 <span class="arw">↗</span></a></div></div></article>  </main>
+<article class="card" id="w1" data-i="1" data-kind="spark"><div class="plate"><img src="images/1.png" alt="루이 로드레 컬렉션 245 병 사진" loading="lazy"><span class="no">01</span><span class="vtag">NV · 2020 베이스</span><span class="stamp" aria-hidden="true">마심</span></div><div class="body"><div class="head"><div class="t"><div class="kindrow"><span class="kk">샴페인</span></div><h2>루이 로드레 컬렉션 245</h2><p class="en">Louis Roederer Collection 245</p></div><div class="price">10만 원<small>₩100,000</small></div></div><div class="facts"><div class="fact"><dt>이름 뜻</dt><dd>창립자 루이 로드레 가문의 245번째 수확(블렌딩)</dd></div><div class="fact"><dt>작황</dt><dd>샹파뉴 역대급 조기 수확·최상급 해</dd></div><div class="fact"><dt>국가·품종</dt><dd>프랑스 · 샤르도네·피노누아·피노뫼니에</dd></div><div class="fact taste"><dt>바디·당도</dt><dd><div class="lv"><em>바디</em><span class="dots"><s class="on"></s><s class="on"></s><s class="on"></s><s></s><s></s></span></div><div class="lv"><em>당도</em><span class="dots"><s class="on"></s><s></s><s></s><s></s><s></s></span></div></dd></div><div class="fact"><dt>특징</dt><dd>사과·배 과실미, 브리오슈와 미네랄</dd></div><div class="fact"><dt>안주</dt><dd>해산물·연어·치즈</dd></div></div><p class="story"><b>스토리</b>100만 원짜리 ‘크리스탈’을 만드는 루이 로드레가 그해 엄선한 포도로 빚어 크리스탈 맛이 나는 샴페인</p><div class="vivrow"><a class="viv" href="https://www.vivino.com/en/louis-roederer-collection-245-champagne-champagne/w/12358649" target="_blank" rel="noopener">Vivino 평점 <b>4.2</b> 보러가기 <span class="arw">↗</span></a></div><section class="tasting" aria-label="내 시음 기록"><div class="taste-head"><span>내 시음 기록</span><em>이 기기에 저장</em></div><div class="taste-top"><button type="button" class="tasted-btn" aria-pressed="false">마셨어요!</button><div class="stars" role="group" aria-label="별점"><button type="button" class="star" data-v="1" aria-label="별점 1점" aria-pressed="false">★</button><button type="button" class="star" data-v="2" aria-label="별점 2점" aria-pressed="false">★</button><button type="button" class="star" data-v="3" aria-label="별점 3점" aria-pressed="false">★</button><button type="button" class="star" data-v="4" aria-label="별점 4점" aria-pressed="false">★</button><button type="button" class="star" data-v="5" aria-label="별점 5점" aria-pressed="false">★</button></div></div><div class="buyrow" role="group" aria-label="재구매 의향"><span class="lbl">재구매 의향</span><button type="button" class="buy" data-v="yes" aria-pressed="false">O</button><button type="button" class="buy" data-v="mid" aria-pressed="false">보통</button><button type="button" class="buy" data-v="no" aria-pressed="false">X</button></div><textarea class="note" rows="2" placeholder="한 줄 후기…" aria-label="후기"></textarea></section></div></article>
+<article class="card" id="w2" data-i="2" data-kind="white"><div class="plate"><img src="images/2.png" alt="아뚜알레 소비뇽 블랑 병 사진" loading="lazy"><span class="no">02</span><span class="vtag">2025</span><span class="stamp" aria-hidden="true">마심</span></div><div class="body"><div class="head"><div class="t"><div class="kindrow"><span class="kk">화이트</span></div><h2>아뚜알레 소비뇽 블랑</h2><p class="en">Terre Cevico Attuale Sauvignon Blanc</p></div><div class="price">2.5만 원<small>₩25,000</small></div></div><div class="facts"><div class="fact"><dt>이름 뜻</dt><dd>이탈리아어로 ‘현재의, 지금의’</dd></div><div class="fact"><dt>작황</dt><dd>큰 일교차로 아로마·산도가 뛰어난 해</dd></div><div class="fact"><dt>국가·품종</dt><dd>이탈리아 · 소비뇽 블랑 100%</dd></div><div class="fact taste"><dt>바디·당도</dt><dd><div class="lv"><em>바디</em><span class="dots"><s class="on"></s><s class="on"></s><s></s><s></s><s></s></span></div><div class="lv"><em>당도</em><span class="dots"><s class="on"></s><s></s><s></s><s></s><s></s></span></div></dd></div><div class="fact"><dt>특징</dt><dd>진한 트로피컬 열대과일 향과 상큼한 산도</dd></div><div class="fact"><dt>안주</dt><dd>굴·새우·샐러드</dd></div></div><p class="story"><b>스토리</b>뉴질랜드 쇼블을 겨냥해 이탈리아에서 만든 화이트. 열대과일 향이 진하게 터져 쇼블 팬들에게 인기</p><div class="vivrow"><a class="viv" href="https://www.vivino.com/en/terre-cevico-attuale-sauvignon-blanc/w/12485072" target="_blank" rel="noopener">Vivino 평점 <b>3.9</b> 보러가기 <span class="arw">↗</span></a></div><section class="tasting" aria-label="내 시음 기록"><div class="taste-head"><span>내 시음 기록</span><em>이 기기에 저장</em></div><div class="taste-top"><button type="button" class="tasted-btn" aria-pressed="false">마셨어요!</button><div class="stars" role="group" aria-label="별점"><button type="button" class="star" data-v="1" aria-label="별점 1점" aria-pressed="false">★</button><button type="button" class="star" data-v="2" aria-label="별점 2점" aria-pressed="false">★</button><button type="button" class="star" data-v="3" aria-label="별점 3점" aria-pressed="false">★</button><button type="button" class="star" data-v="4" aria-label="별점 4점" aria-pressed="false">★</button><button type="button" class="star" data-v="5" aria-label="별점 5점" aria-pressed="false">★</button></div></div><div class="buyrow" role="group" aria-label="재구매 의향"><span class="lbl">재구매 의향</span><button type="button" class="buy" data-v="yes" aria-pressed="false">O</button><button type="button" class="buy" data-v="mid" aria-pressed="false">보통</button><button type="button" class="buy" data-v="no" aria-pressed="false">X</button></div><textarea class="note" rows="2" placeholder="한 줄 후기…" aria-label="후기"></textarea></section></div></article>
+<article class="card" id="w3" data-i="3" data-kind="red"><div class="plate"><img src="images/3.png" alt="카스티요 데 아레산 가르나차 틴타 병 사진" loading="lazy"><span class="no">03</span><span class="vtag">2024</span><span class="stamp" aria-hidden="true">마심</span></div><div class="body"><div class="head"><div class="t"><div class="kindrow"><span class="kk">레드</span></div><h2>카스티요 데 아레산 가르나차 틴타</h2><p class="en">Castillo de Aresán Garnacha Tinta</p></div><div class="price">3만 원<small>₩30,000</small></div></div><div class="facts"><div class="fact"><dt>이름 뜻</dt><dd>스페인어로 ‘아레산의 성(城)’</dd></div><div class="fact"><dt>작황</dt><dd>서늘한 밤 기온 덕에 신선함이 살아난 해</dd></div><div class="fact"><dt>국가·품종</dt><dd>스페인 · 가르나차 100%</dd></div><div class="fact taste"><dt>바디·당도</dt><dd><div class="lv"><em>바디</em><span class="dots"><s class="on"></s><s class="on"></s><s class="on"></s><s></s><s></s></span></div><div class="lv"><em>당도</em><span class="dots"><s class="on"></s><s></s><s></s><s></s><s></s></span></div></dd></div><div class="fact"><dt>특징</dt><dd>딸기·체리 과실향과 부드러운 목넘김</dd></div><div class="fact"><dt>안주</dt><dd>타파스·피자·닭구이</dd></div></div><p class="story"><b>스토리</b>오크통 대신 고대 로마식 점토 항아리(암포라)에 숙성해, 나무 맛 없이 포도 본연의 과실향이 살아있는 와인</p><div class="vivrow"><a class="viv" href="https://www.vivino.com/en/castillo-de-aresan-garnacha-tinta/w/12623455" target="_blank" rel="noopener">Vivino 평점 <b>4.0</b> 보러가기 <span class="arw">↗</span></a></div><section class="tasting" aria-label="내 시음 기록"><div class="taste-head"><span>내 시음 기록</span><em>이 기기에 저장</em></div><div class="taste-top"><button type="button" class="tasted-btn" aria-pressed="false">마셨어요!</button><div class="stars" role="group" aria-label="별점"><button type="button" class="star" data-v="1" aria-label="별점 1점" aria-pressed="false">★</button><button type="button" class="star" data-v="2" aria-label="별점 2점" aria-pressed="false">★</button><button type="button" class="star" data-v="3" aria-label="별점 3점" aria-pressed="false">★</button><button type="button" class="star" data-v="4" aria-label="별점 4점" aria-pressed="false">★</button><button type="button" class="star" data-v="5" aria-label="별점 5점" aria-pressed="false">★</button></div></div><div class="buyrow" role="group" aria-label="재구매 의향"><span class="lbl">재구매 의향</span><button type="button" class="buy" data-v="yes" aria-pressed="false">O</button><button type="button" class="buy" data-v="mid" aria-pressed="false">보통</button><button type="button" class="buy" data-v="no" aria-pressed="false">X</button></div><textarea class="note" rows="2" placeholder="한 줄 후기…" aria-label="후기"></textarea></section></div></article>
+<article class="card" id="w4" data-i="4" data-kind="red"><div class="plate"><img src="images/4.png" alt="브레드 앤 버터 리저브 병 사진" loading="lazy"><span class="no">04</span><span class="vtag">2021</span><span class="stamp" aria-hidden="true">마심</span></div><div class="body"><div class="head"><div class="t"><div class="kindrow"><span class="kk">레드</span></div><h2>브레드 앤 버터 리저브</h2><p class="en">Bread &amp; Butter Reserve Cabernet Sauvignon</p></div><div class="price">6만 원<small>₩60,000</small></div></div><div class="facts"><div class="fact"><dt>이름 뜻</dt><dd>‘빵과 버터’처럼 기본에 충실하고 고소한 풍미가 핵심</dd></div><div class="fact"><dt>작황</dt><dd>산불 없이 응축미 터진 나파 최고 수준 해</dd></div><div class="fact"><dt>국가·품종</dt><dd>미국 · 카베르네 소비뇽 100%</dd></div><div class="fact taste"><dt>바디·당도</dt><dd><div class="lv"><em>바디</em><span class="dots"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s></s></span></div><div class="lv"><em>당도</em><span class="dots"><s class="on"></s><s class="on"></s><s></s><s></s><s></s></span></div></dd></div><div class="fact"><dt>특징</dt><dd>구운 빵·버터·바닐라 향과 진한 과실미</dd></div><div class="fact"><dt>안주</dt><dd>바비큐·버거·크림파스타</dd></div></div><p class="story"><b>스토리</b>이름처럼 구운 빵과 버터 풍미로 유명한 나파 와인. 일반 라인보다 한 단계 위인 리저브급</p><div class="vivrow"><a class="viv" href="https://www.vivino.com/en/bread-and-butter-reserve-cabernet-sauvignon/w/8840998" target="_blank" rel="noopener">Vivino 평점 <b>4.1</b> 보러가기 <span class="arw">↗</span></a></div><section class="tasting" aria-label="내 시음 기록"><div class="taste-head"><span>내 시음 기록</span><em>이 기기에 저장</em></div><div class="taste-top"><button type="button" class="tasted-btn" aria-pressed="false">마셨어요!</button><div class="stars" role="group" aria-label="별점"><button type="button" class="star" data-v="1" aria-label="별점 1점" aria-pressed="false">★</button><button type="button" class="star" data-v="2" aria-label="별점 2점" aria-pressed="false">★</button><button type="button" class="star" data-v="3" aria-label="별점 3점" aria-pressed="false">★</button><button type="button" class="star" data-v="4" aria-label="별점 4점" aria-pressed="false">★</button><button type="button" class="star" data-v="5" aria-label="별점 5점" aria-pressed="false">★</button></div></div><div class="buyrow" role="group" aria-label="재구매 의향"><span class="lbl">재구매 의향</span><button type="button" class="buy" data-v="yes" aria-pressed="false">O</button><button type="button" class="buy" data-v="mid" aria-pressed="false">보통</button><button type="button" class="buy" data-v="no" aria-pressed="false">X</button></div><textarea class="note" rows="2" placeholder="한 줄 후기…" aria-label="후기"></textarea></section></div></article>
+<article class="card" id="w5" data-i="5" data-kind="red"><div class="plate"><img src="images/5.png" alt="베룰포 토스카나 IGT 병 사진" loading="lazy"><span class="no">05</span><span class="vtag">2019</span><span class="stamp" aria-hidden="true">마심</span></div><div class="body"><div class="head"><div class="t"><div class="kindrow"><span class="kk">레드</span></div><h2>베룰포 토스카나 IGT</h2><p class="en">Berulfo Toscana IGT</p></div><div class="price">8만 원<small>₩80,000</small></div></div><div class="facts"><div class="fact"><dt>이름 뜻</dt><dd>615년경 토스카나 몬테바르키를 다스린 초대 영주 ‘베룰포’</dd></div><div class="fact"><dt>작황</dt><dd>적기 단비로 완벽히 익은 토스카나 최상급(5/5) 해</dd></div><div class="fact"><dt>국가·품종</dt><dd>이탈리아 · 메를로·산지오베제·카베르네</dd></div><div class="fact taste"><dt>바디·당도</dt><dd><div class="lv"><em>바디</em><span class="dots"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s></s></span></div><div class="lv"><em>당도</em><span class="dots"><s class="on"></s><s></s><s></s><s></s><s></s></span></div></dd></div><div class="fact"><dt>특징</dt><dd>다크체리·자두에 밸런스 좋은 허브향과 벨벳 타닌</dd></div><div class="fact"><dt>안주</dt><dd>돼지 등심·라구파스타·치즈</dd></div></div><p class="story"><b>스토리</b>2025 디캔터 어워즈 90점을 받은 숨은 실력자. 보르도와 이탈리아 품종을 섞은 허브향 밸런스가 일품</p><div class="vivrow"><a class="viv" href="https://www.vivino.com/en/tenuta-scrafana-berulfo-rosso/w/7735299" target="_blank" rel="noopener">Vivino 평점 <b>4.1</b> 보러가기 <span class="arw">↗</span></a></div><section class="tasting" aria-label="내 시음 기록"><div class="taste-head"><span>내 시음 기록</span><em>이 기기에 저장</em></div><div class="taste-top"><button type="button" class="tasted-btn" aria-pressed="false">마셨어요!</button><div class="stars" role="group" aria-label="별점"><button type="button" class="star" data-v="1" aria-label="별점 1점" aria-pressed="false">★</button><button type="button" class="star" data-v="2" aria-label="별점 2점" aria-pressed="false">★</button><button type="button" class="star" data-v="3" aria-label="별점 3점" aria-pressed="false">★</button><button type="button" class="star" data-v="4" aria-label="별점 4점" aria-pressed="false">★</button><button type="button" class="star" data-v="5" aria-label="별점 5점" aria-pressed="false">★</button></div></div><div class="buyrow" role="group" aria-label="재구매 의향"><span class="lbl">재구매 의향</span><button type="button" class="buy" data-v="yes" aria-pressed="false">O</button><button type="button" class="buy" data-v="mid" aria-pressed="false">보통</button><button type="button" class="buy" data-v="no" aria-pressed="false">X</button></div><textarea class="note" rows="2" placeholder="한 줄 후기…" aria-label="후기"></textarea></section></div></article>
+<article class="card" id="w6" data-i="6" data-kind="red"><div class="plate"><img src="images/6.png" alt="투 핸즈 벨라스 가든 병 사진" loading="lazy"><span class="no">06</span><span class="vtag">2022</span><span class="stamp" aria-hidden="true">마심</span></div><div class="body"><div class="head"><div class="t"><div class="kindrow"><span class="kk">레드</span></div><h2>투 핸즈 벨라스 가든</h2><p class="en">Two Hands Bella’s Garden Shiraz</p></div><div class="price">8만 원<small>₩80,000</small></div></div><div class="facts"><div class="fact"><dt>이름 뜻</dt><dd>창업자 ‘두 손’의 정성 + 딸 ‘벨라의 정원’</dd></div><div class="fact"><dt>작황</dt><dd>서늘한 여름 덕에 천천히 익어 우아하고 복합미가 살아난(4/5) 해</dd></div><div class="fact"><dt>국가·품종</dt><dd>호주 · 쉬라즈 100%</dd></div><div class="fact taste"><dt>바디·당도</dt><dd><div class="lv"><em>바디</em><span class="dots"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s></span></div><div class="lv"><em>당도</em><span class="dots"><s class="on"></s><s class="on"></s><s></s><s></s><s></s></span></div></dd></div><div class="fact"><dt>특징</dt><dd>블랙베리·후추·다크초콜릿의 스파이시함</dd></div><div class="fact"><dt>안주</dt><dd>양념갈비·바비큐</dd></div></div><p class="story"><b>스토리</b>로버트 파커가 “남반구 최고”라 극찬하고 와인 스펙테이터 100대 와인에 10년 연속 오른 호주 대표 쉬라즈</p><div class="vivrow"><a class="viv" href="https://www.vivino.com/en/two-hands-bella-s-garden-shiraz/w/6162" target="_blank" rel="noopener">Vivino 평점 <b>4.2</b> 보러가기 <span class="arw">↗</span></a></div><section class="tasting" aria-label="내 시음 기록"><div class="taste-head"><span>내 시음 기록</span><em>이 기기에 저장</em></div><div class="taste-top"><button type="button" class="tasted-btn" aria-pressed="false">마셨어요!</button><div class="stars" role="group" aria-label="별점"><button type="button" class="star" data-v="1" aria-label="별점 1점" aria-pressed="false">★</button><button type="button" class="star" data-v="2" aria-label="별점 2점" aria-pressed="false">★</button><button type="button" class="star" data-v="3" aria-label="별점 3점" aria-pressed="false">★</button><button type="button" class="star" data-v="4" aria-label="별점 4점" aria-pressed="false">★</button><button type="button" class="star" data-v="5" aria-label="별점 5점" aria-pressed="false">★</button></div></div><div class="buyrow" role="group" aria-label="재구매 의향"><span class="lbl">재구매 의향</span><button type="button" class="buy" data-v="yes" aria-pressed="false">O</button><button type="button" class="buy" data-v="mid" aria-pressed="false">보통</button><button type="button" class="buy" data-v="no" aria-pressed="false">X</button></div><textarea class="note" rows="2" placeholder="한 줄 후기…" aria-label="후기"></textarea></section></div></article>
+<article class="card" id="w7" data-i="7" data-kind="red"><div class="plate"><img src="images/7.png" alt="케이머스 병 사진" loading="lazy"><span class="no">07</span><span class="vtag">2023</span><span class="stamp" aria-hidden="true">마심</span></div><div class="body"><div class="head"><div class="t"><div class="kindrow"><span class="kk">레드</span></div><h2>케이머스</h2><p class="en">Caymus Vineyards Napa Valley Cabernet Sauvignon</p></div><div class="price">14.5만 원<small>₩145,000</small></div></div><div class="facts"><div class="fact"><dt>이름 뜻</dt><dd>나파밸리 개척자 조지 욘트의 옛 영지 ‘란초 케이머스’</dd></div><div class="fact"><dt>작황</dt><dd>서늘한 날씨 덕에 풍년과 최상급 산도가 터진 해</dd></div><div class="fact"><dt>국가·품종</dt><dd>미국 · 카베르네 소비뇽</dd></div><div class="fact taste"><dt>바디·당도</dt><dd><div class="lv"><em>바디</em><span class="dots"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s></span></div><div class="lv"><em>당도</em><span class="dots"><s class="on"></s><s class="on"></s><s></s><s></s><s></s></span></div></dd></div><div class="fact"><dt>특징</dt><dd>카시스·코코아·바닐라와 부드러운 타닌</dd></div><div class="fact"><dt>안주</dt><dd>등심 스테이크·양갈비·보쌈</dd></div></div><p class="story"><b>스토리</b>미국 나파밸리 까베르네 소비뇽의 대명사. 호불호 없이 진하고 부드러운 실패 없는 끝판왕</p><div class="vivrow"><a class="viv" href="https://www.vivino.com/en/caymus-vineyards-cabernet-sauvignon/w/66284" target="_blank" rel="noopener">Vivino 평점 <b>4.6</b> 보러가기 <span class="arw">↗</span></a></div><section class="tasting" aria-label="내 시음 기록"><div class="taste-head"><span>내 시음 기록</span><em>이 기기에 저장</em></div><div class="taste-top"><button type="button" class="tasted-btn" aria-pressed="false">마셨어요!</button><div class="stars" role="group" aria-label="별점"><button type="button" class="star" data-v="1" aria-label="별점 1점" aria-pressed="false">★</button><button type="button" class="star" data-v="2" aria-label="별점 2점" aria-pressed="false">★</button><button type="button" class="star" data-v="3" aria-label="별점 3점" aria-pressed="false">★</button><button type="button" class="star" data-v="4" aria-label="별점 4점" aria-pressed="false">★</button><button type="button" class="star" data-v="5" aria-label="별점 5점" aria-pressed="false">★</button></div></div><div class="buyrow" role="group" aria-label="재구매 의향"><span class="lbl">재구매 의향</span><button type="button" class="buy" data-v="yes" aria-pressed="false">O</button><button type="button" class="buy" data-v="mid" aria-pressed="false">보통</button><button type="button" class="buy" data-v="no" aria-pressed="false">X</button></div><textarea class="note" rows="2" placeholder="한 줄 후기…" aria-label="후기"></textarea></section></div></article>
+<article class="card" id="w8" data-i="8" data-kind="red"><div class="plate"><img src="images/8.png" alt="오스틴 호프 병 사진" loading="lazy"><span class="no">08</span><span class="vtag">2022</span><span class="stamp" aria-hidden="true">마심</span></div><div class="body"><div class="head"><div class="t"><div class="kindrow"><span class="kk">레드</span></div><h2>오스틴 호프</h2><p class="en">Austin Hope Paso Robles Cabernet Sauvignon</p></div><div class="price">11만 원<small>₩110,000</small></div></div><div class="facts"><div class="fact"><dt>이름 뜻</dt><dd>창립자 아들 겸 현 와인메이커 ‘오스틴 호프’의 이름</dd></div><div class="fact"><dt>작황</dt><dd>폭염 속 선별 수확으로 타닌이 부드러운(4/5) 해</dd></div><div class="fact"><dt>국가·품종</dt><dd>미국 · 카베르네 소비뇽</dd></div><div class="fact taste"><dt>바디·당도</dt><dd><div class="lv"><em>바디</em><span class="dots"><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s><s class="on"></s></span></div><div class="lv"><em>당도</em><span class="dots"><s class="on"></s><s class="on"></s><s class="on"></s><s></s><s></s></span></div></dd></div><div class="fact"><dt>특징</dt><dd>블랙베리·바닐라·모카 향과 달큰한 여운</dd></div><div class="fact"><dt>안주</dt><dd>스테이크·LA갈비</dd></div></div><p class="story"><b>스토리</b>바로 앞 7번 케이머스 양조가 밑에서 배운 제자가 만든 와인. 합리적인 가격에 스승급 점수(97점)를 받는 청출어람</p><div class="vivrow"><a class="viv" href="https://www.vivino.com/en/austin-hope-austin-hope-cabernet-sauvignon/w/5866389" target="_blank" rel="noopener">Vivino 평점 <b>4.5</b> 보러가기 <span class="arw">↗</span></a></div><section class="tasting" aria-label="내 시음 기록"><div class="taste-head"><span>내 시음 기록</span><em>이 기기에 저장</em></div><div class="taste-top"><button type="button" class="tasted-btn" aria-pressed="false">마셨어요!</button><div class="stars" role="group" aria-label="별점"><button type="button" class="star" data-v="1" aria-label="별점 1점" aria-pressed="false">★</button><button type="button" class="star" data-v="2" aria-label="별점 2점" aria-pressed="false">★</button><button type="button" class="star" data-v="3" aria-label="별점 3점" aria-pressed="false">★</button><button type="button" class="star" data-v="4" aria-label="별점 4점" aria-pressed="false">★</button><button type="button" class="star" data-v="5" aria-label="별점 5점" aria-pressed="false">★</button></div></div><div class="buyrow" role="group" aria-label="재구매 의향"><span class="lbl">재구매 의향</span><button type="button" class="buy" data-v="yes" aria-pressed="false">O</button><button type="button" class="buy" data-v="mid" aria-pressed="false">보통</button><button type="button" class="buy" data-v="no" aria-pressed="false">X</button></div><textarea class="note" rows="2" placeholder="한 줄 후기…" aria-label="후기"></textarea></section></div></article>
+<article class="card" id="w9" data-i="9" data-kind="spark"><div class="plate"><img src="images/9.png" alt="프레시넷 꼬든 네그로 병 사진" loading="lazy"><span class="no">09</span><span class="vtag">NV · 피니시/입가심</span><span class="stamp" aria-hidden="true">마심</span></div><div class="body"><div class="head"><div class="t"><div class="kindrow"><span class="kk">스파클링</span></div><h2>프레시넷 꼬든 네그로</h2><p class="en">Freixenet Cordon Negro Brut</p></div><div class="price">1.5만 원<small>₩15,000</small></div></div><div class="facts"><div class="fact"><dt>이름 뜻</dt><dd>포도밭 별명 ‘물푸레나무 숲’ + 병의 ‘검은 띠’</dd></div><div class="fact"><dt>작황</dt><dd>여러 해 원액을 블렌딩해 해마다 일정한 맛을 내는 논빈티지</dd></div><div class="fact"><dt>국가·품종</dt><dd>스페인 · 마카베오·샤렐로·빠레야다</dd></div><div class="fact taste"><dt>바디·당도</dt><dd><div class="lv"><em>바디</em><span class="dots"><s class="on"></s><s class="on"></s><s></s><s></s><s></s></span></div><div class="lv"><em>당도</em><span class="dots"><s class="on"></s><s></s><s></s><s></s><s></s></span></div></dd></div><div class="fact"><dt>특징</dt><dd>청사과·시트러스 향과 청량한 버블</dd></div><div class="fact"><dt>안주</dt><dd>카나페·튀김·과일</dd></div></div><p class="story"><b>스토리</b>전 세계에서 가장 많이 팔리는 스페인 국민 스파클링. 묵직한 레드 와인들 사이에서 입안을 씻어주는 치트키</p><div class="vivrow"><a class="viv" href="https://www.vivino.com/en/freixenet-cava-cordon-negro-brut/w/1135811" target="_blank" rel="noopener">Vivino 평점 <b>3.6</b> 보러가기 <span class="arw">↗</span></a></div><section class="tasting" aria-label="내 시음 기록"><div class="taste-head"><span>내 시음 기록</span><em>이 기기에 저장</em></div><div class="taste-top"><button type="button" class="tasted-btn" aria-pressed="false">마셨어요!</button><div class="stars" role="group" aria-label="별점"><button type="button" class="star" data-v="1" aria-label="별점 1점" aria-pressed="false">★</button><button type="button" class="star" data-v="2" aria-label="별점 2점" aria-pressed="false">★</button><button type="button" class="star" data-v="3" aria-label="별점 3점" aria-pressed="false">★</button><button type="button" class="star" data-v="4" aria-label="별점 4점" aria-pressed="false">★</button><button type="button" class="star" data-v="5" aria-label="별점 5점" aria-pressed="false">★</button></div></div><div class="buyrow" role="group" aria-label="재구매 의향"><span class="lbl">재구매 의향</span><button type="button" class="buy" data-v="yes" aria-pressed="false">O</button><button type="button" class="buy" data-v="mid" aria-pressed="false">보통</button><button type="button" class="buy" data-v="no" aria-pressed="false">X</button></div><textarea class="note" rows="2" placeholder="한 줄 후기…" aria-label="후기"></textarea></section></div></article>  </main>
+
+
+  <div class="empty" id="emptyTasted" hidden>아직 마신 와인이 없어요.<br>카드에서 ‘마셨어요!’를 눌러 보세요.</div>
+
+  <div class="copybar">
+    <button type="button" class="copybtn" id="copyRec">내 기록 복사</button>
+    <span class="copymsg" id="copyMsg" role="status" aria-live="polite"></span>
+  </div>
 
   <footer class="foot">
     <b>12월 17일 와인모임</b> · 9병 합계 645,000원<br>
@@ -434,6 +500,156 @@ h2{
       requestAnimationFrame(syncActiveOnScroll);
     }
   }, {passive:true});
+
+  /* ── my tasting record (saved per wine in this browser) ── */
+  var STORE_KEY = 'wine1217.tasting.v1';
+  var emptyTasted = document.getElementById('emptyTasted');
+  var records = {};
+  try{
+    var stored = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    if(stored && typeof stored === 'object' && !Array.isArray(stored)) records = stored;
+  }catch(e){ records = {}; }
+
+  function getRec(i){
+    var r = records[i];
+    if(!r || typeof r !== 'object'){ r = records[i] = {}; }
+    if(typeof r.tasted !== 'boolean') r.tasted = false;
+    if(r.buy !== 'yes' && r.buy !== 'mid' && r.buy !== 'no') r.buy = null;
+    if(typeof r.rating !== 'number' || r.rating < 0 || r.rating > 5) r.rating = 0;
+    if(typeof r.note !== 'string') r.note = '';
+    return r;
+  }
+  function saveRecords(){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(records)); }catch(e){}
+  }
+  function hasVisible(){
+    for(var k = 0; k < cards.length; k++){ if(!cards[k].hidden) return true; }
+    return false;
+  }
+  function paintCard(card){
+    var i = card.dataset.i;
+    var r = getRec(i);
+    card.classList.toggle('tasted', r.tasted);
+    var tb = card.querySelector('.tasted-btn');
+    if(tb) tb.setAttribute('aria-pressed', r.tasted ? 'true' : 'false');
+    Array.prototype.forEach.call(card.querySelectorAll('.star'), function(s){
+      var v = Number(s.dataset.v);
+      s.classList.toggle('on', v <= r.rating);
+      s.setAttribute('aria-pressed', v === r.rating ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(card.querySelectorAll('.buy'), function(b){
+      b.setAttribute('aria-pressed', r.buy === b.dataset.v ? 'true' : 'false');
+    });
+    var ta = card.querySelector('.note');
+    if(ta && ta.value !== r.note) ta.value = r.note;
+  }
+
+  function applyFilter(){
+    cards.forEach(function(c){
+      var ok = true;
+      if(current === 'spark') ok = c.dataset.kind === 'spark';
+      else if(current === 'white') ok = c.dataset.kind === 'white';
+      else if(current === 'red') ok = c.dataset.kind === 'red';
+      else if(current === 'tasted') ok = getRec(c.dataset.i).tasted;
+      c.hidden = !ok;
+    });
+    if(emptyTasted) emptyTasted.hidden = !(current === 'tasted' && !hasVisible());
+  }
+
+  cards.forEach(function(card){
+    var i = card.dataset.i;
+    var tb = card.querySelector('.tasted-btn');
+    if(tb) tb.addEventListener('click', function(){
+      var r = getRec(i);
+      r.tasted = !r.tasted;
+      saveRecords();
+      paintCard(card);
+      if(current === 'tasted') applyFilter();
+    });
+    Array.prototype.forEach.call(card.querySelectorAll('.star'), function(s){
+      s.addEventListener('click', function(){
+        var r = getRec(i), v = Number(s.dataset.v);
+        r.rating = (r.rating === v) ? 0 : v;
+        saveRecords();
+        paintCard(card);
+      });
+    });
+    Array.prototype.forEach.call(card.querySelectorAll('.buy'), function(b){
+      b.addEventListener('click', function(){
+        var r = getRec(i), v = b.dataset.v;
+        r.buy = (r.buy === v) ? null : v;
+        saveRecords();
+        paintCard(card);
+      });
+    });
+    var ta = card.querySelector('.note');
+    if(ta) ta.addEventListener('input', function(){
+      getRec(i).note = ta.value;
+      saveRecords();
+    });
+  });
+
+  /* ── copy my records as text ── */
+  var copyBtn = document.getElementById('copyRec');
+  var copyMsg = document.getElementById('copyMsg');
+  var copyTimer = null;
+  var BUY_LABEL = {yes:'재구매 O', mid:'보통', no:'재구매 X'};
+  function buildCopyText(){
+    var lines = ['12월 17일 와인 리스트 — 내 시음 기록'];
+    var count = 0;
+    cards.forEach(function(card){
+      var r = getRec(card.dataset.i);
+      var parts = [];
+      if(r.tasted) parts.push('마심');
+      if(r.rating > 0) parts.push(new Array(r.rating + 1).join('★') + new Array(6 - r.rating).join('☆') + ' ' + r.rating + '/5');
+      if(r.buy) parts.push(BUY_LABEL[r.buy]);
+      var note = r.note.replace(/\s+/g, ' ').trim();
+      if(!parts.length && !note) return;
+      count++;
+      var h = card.querySelector('h2');
+      var line = card.dataset.i + '. ' + (h ? h.textContent.trim() : '');
+      if(parts.length) line += ' — ' + parts.join(' · ');
+      if(note) line += '\n   후기: ' + note;
+      lines.push(line);
+    });
+    return count ? lines.join('\n') : '';
+  }
+  function showCopyMsg(text){
+    if(!copyMsg) return;
+    copyMsg.textContent = text;
+    clearTimeout(copyTimer);
+    if(text) copyTimer = setTimeout(function(){ copyMsg.textContent = ''; }, 2600);
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var text = buildCopyText();
+      if(!text){ showCopyMsg('아직 기록이 없어요'); return; }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          showCopyMsg('복사했어요 ✓');
+        }, function(){
+          showCopyMsg(fallbackCopy(text) ? '복사했어요 ✓' : '복사가 안 됐어요');
+        });
+      }else{
+        showCopyMsg(fallbackCopy(text) ? '복사했어요 ✓' : '복사가 안 됐어요');
+      }
+    });
+  }
+
+  cards.forEach(paintCard);
+  applyFilter();
 })();
 </script>
 </body>
